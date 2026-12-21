@@ -46,7 +46,7 @@ Todo el detalle de cada dato y su fuente: [[FUENTES]].
 | `CLAUDE.md` | Reglas para los asistentes de IA |
 | `docs/ai-memory/` | Esta boveda |
 | `propuestas/` | Las propuestas de rediseno, cada una con sus propias paginas, CSS e imagen; `propuestas.css` es solo del indice |
-| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS: `tablero` para la propuesta 1, `indice` para la 2 (ver [[FUENTES]]) |
+| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS: `tablero` para la propuesta 1, `indice` para la 2, `cuadra` para la 3 (ver [[FUENTES]]) |
 
 ## Diseno
 
@@ -67,7 +67,7 @@ Lo que falta se escribe como marcador visible, nunca como un dato inventado:
 
 | Marcador | Donde | Pendiente |
 |---|---|---|
-| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html`; 48 en `propuestas/2-tu-tiquete/index.html` y la constante `NUMERO` de su `js/caja.js` | WEB-03 |
+| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html`; 48 en `propuestas/2-tu-tiquete/index.html` y la constante `NUMERO` de su `js/caja.js`; 48 en `propuestas/3-abre-la-persiana/index.html` y la constante `NUMERO` de su `js/persiana.js` | WEB-03 |
 | `<precio por definir>` | 3 ediciones | WEB-04 |
 | `VIDEO_1` a `VIDEO_4` | Seccion de videos | WEB-06 |
 | `<token>` | Comentario en el `<head>` de inicio y politica | WEB-09 |
@@ -86,7 +86,7 @@ es una copia completa del sitio en su carpeta, con un aviso amarillo arriba ("Pr
 |---|---|---|---|
 | 1 | Tablero y Tiquete | `propuestas/1-tablero-tiquete/` | Publicada 2026-12-20 |
 | 2 | Tu tiquete | `propuestas/2-tu-tiquete/` | Publicada 2026-12-20 |
-| 3 | Abre la persiana | - | Por hacer |
+| 3 | Abre la persiana | `propuestas/3-abre-la-persiana/` | Publicada 2026-12-20 |
 | 4 | La Tirilla | - | Por hacer |
 
 ### Propuesta 1: Tablero y Tiquete
@@ -152,6 +152,37 @@ tiempos: elegir, probar y cerrar caja. Es la unica propuesta con JavaScript: un 
   se apagan en 0,18 s por grupo, el QR se imprime por pasos y el tiquete "se suelta" 8 px al llegar al cierre.
   Con `prefers-reduced-motion` todo es instantaneo y sin escritura letra a letra.
 - **Politica de datos:** el mismo texto publicado, en columna angosta y sin pruebas.
+
+### Propuesta 3: Abre la persiana
+
+El sitio se recorre como el comerciante abre su negocio: sube la persiana, busca su rotulo y HGprok enciende lo
+que ese negocio usa. Los objetos son los del mostrador colombiano: persiana metalica, rotulo pintado, aviso en
+cartulina y tiquete. Lo unico llamativo es la persiana y la cuadra; lo demas es sobrio.
+
+- **Portada:** fachada con el rotulo "HGprok" y una persiana de laminas hecha con degradados CSS que sube una
+  vez al cargar (0,7 s) y queda asomada arriba; nunca se ve cerrada. Al lado, un aviso "Abierto" con las cifras
+  como horario (40 negocios, 7 familias, sin internet, 1 o varias cajas).
+- **La cuadra (`#negocios`):** 7 cuadras con su nombre en placa azul y 40 rotulos carbon en letra de rotulo.
+  Cada rotulo es un `<details name="negocio">`: abre la ficha "Esto se enciende para tu ..." con interruptores
+  que se prenden en cascada (40 ms entre cada uno), la unidad de venta, sus modulos del catalogo y un boton de
+  WhatsApp con el negocio escrito. En escritorio la ficha sale en un panel a la derecha, a la altura del rotulo.
+  Generada con `generar-perfiles.py ... cuadra`.
+- **Avisos de la vitrina:** las 8 diferencias como avisos de ancho variable. Tres en cartulina amarilla `#f2c12e`
+  (sin internet, cuida tu plata con un mini arqueo de ejemplo, habla claro con "Producto guardado" y "Caja
+  cerrada"), mas "Aqui si se fia, pero con orden" (fiado y cartera) y el asistente marcado Pro y Plus.
+- **El mostrador (`#mostrador`):** los 10 grupos y 50 modulos como la barra del POS ("Caja abierta"), con
+  `<details name="modulos">`: uno abierto a la vez; en escritorio el menu queda a la izquierda.
+- **Tres tiquetes:** Basica, Pro (timbre Premium) y Plus como tiquetes con borde dentado y "Total
+  `<precio por definir>`"; en escritorio a distinta altura.
+- **Videos** como celulares 9:16 de lado; **preguntas** como burbujas de chat (cliente en blanco, HG en azul;
+  la de las claves en cartulina); **cierre de caja** con la persiana a medio bajar.
+- **JavaScript minimo** (`js/persiana.js`, menos de 2 KB): pone el negocio abierto en los botones de WhatsApp de
+  la barra, del cierre y del celular, y cierra los otros rotulos donde el navegador no conoce `details name`.
+  Sin el, todo funciona igual con el mensaje general.
+- **Colores:** carbon `#16181c`, papel `#f7f8f5`, lamina `#aeb4bb` y `#8e959e`, azul `#3a6ea5` y `#7fa6d1`,
+  cartulina `#f2c12e` solo de fondo con texto carbon, WhatsApp `#1e7a4c`. Letras del sistema (rotulos en Segoe UI
+  o system-ui peso 900 con sombra azul; tiquetes en mono).
+- **Celular:** barra fija de WhatsApp abajo hasta 960 px; menu y cuadras se deslizan de lado.
 
 ## Reglas de contenido
 

@@ -5,6 +5,8 @@ El .cs esta en el repositorio del POS: src/HGprok.Dominio/Negocios/CatalogoPerfi
   tablero (por defecto): propuesta 1, se pega en la seccion #negocios.
   indice: propuesta 2, se pega en la portada (#inicio). Cada negocio es un enlace de WhatsApp con sus datos
           en atributos data-* (unidad, modulos, impuestos y claves del POS) que lee js/caja.js.
+  cuadra: propuesta 3, se pega en la seccion #negocios. Cada negocio es un <details> con sus interruptores
+          (unidad y modulos) y un enlace de WhatsApp con su nombre.
 """
 import re
 import sys
@@ -59,8 +61,8 @@ impuestos = [
 ]
 
 formato = sys.argv[2] if len(sys.argv) > 2 else "tablero"
-if formato not in ("tablero", "indice"):
-    sys.exit("Formato desconocido: usa tablero o indice")
+if formato not in ("tablero", "indice", "cuadra"):
+    sys.exit("Formato desconocido: usa tablero, indice o cuadra")
 
 perfiles = patron.findall(fuente)
 if len(perfiles) != 40:
@@ -105,8 +107,42 @@ def indice():
     print("\n".join(salida))
 
 
+def cuadra():
+    from urllib.parse import quote
+    salida = []
+    for clave, ancla, titulo in familias:
+        del_grupo = [p for p in perfiles if p[1] == clave]
+        salida.append(f'<section class="cuadra" id="cuadra-{ancla}" aria-labelledby="c-{ancla}">')
+        salida.append(f'  <h3 class="cuadra-nombre" id="c-{ancla}">{html.escape(titulo)} <span class="cuenta">{len(del_grupo)}</span></h3>')
+        salida.append('  <ul class="rotulos">')
+        for tipo, _, nombre, unidad, mods, _caps in del_grupo:
+            lista = lista_modulos(tipo, mods)
+            texto = quote(f"Hola, mi negocio es: {nombre}. Quiero saber más de HGprok", safe="")
+            minuscula = nombre[0].lower() + nombre[1:]
+            salida.append('    <li><details class="rotulo-negocio" name="negocio">')
+            salida.append(f'      <summary><span class="rn-nombre">{html.escape(nombre)}</span></summary>')
+            salida.append('      <div class="ficha">')
+            salida.append(f'        <p class="ficha-titulo">Esto se enciende para tu {html.escape(minuscula)}</p>')
+            salida.append('        <ul class="interruptores">')
+            salida.append(f'          <li>Venta por {unidades[unidad]}</li>')
+            for m in lista:
+                salida.append(f'          <li>{modulos[m]}</li>')
+            salida.append('        </ul>')
+            salida.append('        <p class="ficha-base">Además: caja, inventario, clientes, compras y reportes.</p>')
+            salida.append(f'        <a class="boton boton-wa" href="https://wa.me/<numero>?text={texto}" rel="noopener" data-negocio="{html.escape(nombre)}">Escríbenos: mi negocio es {html.escape(minuscula)}</a>')
+            salida.append('      </div>')
+            salida.append('    </details></li>')
+        salida.append('  </ul>')
+        salida.append('</section>')
+    print("\n".join(salida))
+
+
 if formato == "indice":
     indice()
+    sys.exit(0)
+
+if formato == "cuadra":
+    cuadra()
     sys.exit(0)
 
 salida = []
