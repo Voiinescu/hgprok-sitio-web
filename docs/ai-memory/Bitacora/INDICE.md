@@ -25,3 +25,4 @@ Quien: nombre. Pendiente: WEB-xx.
 | 2026-12-20 | [[2026-12-20-propuesta-1-tablero-tiquete]] | Maikol (con Claude) | Rediseno "Tablero y Tiquete" en `propuestas/1-tablero-tiquete/`, con los perfiles reales de los 40 negocios (WEB-13). |
 | 2026-12-20 | [[2026-12-20-propuesta-2-tu-tiquete]] | Maikol (con Claude) | Rediseno "Tu tiquete" en `propuestas/2-tu-tiquete/`, con JavaScript propio, pruebas y el tiquete del negocio (WEB-13). |
 | 2026-12-20 | [[2026-12-20-propuesta-3-abre-la-persiana]] | Maikol (con Claude) | Rediseno "Abre la persiana" en `propuestas/3-abre-la-persiana/`: persiana, la cuadra de 40 rotulos con interruptores y avisos de vitrina (WEB-13). |
+| 2026-12-20 | [[2026-12-20-propuesta-4-la-tirilla]] | Maikol (con Claude) | Rediseno "La Tirilla" en `propuestas/4-la-tirilla/`: un dia del negocio en una tirilla, perfiles, bitacora con SHA-256 y teclado de funcion (WEB-13). |

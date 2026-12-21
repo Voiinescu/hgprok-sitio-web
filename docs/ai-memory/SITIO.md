@@ -46,7 +46,7 @@ Todo el detalle de cada dato y su fuente: [[FUENTES]].
 | `CLAUDE.md` | Reglas para los asistentes de IA |
 | `docs/ai-memory/` | Esta boveda |
 | `propuestas/` | Las propuestas de rediseno, cada una con sus propias paginas, CSS e imagen; `propuestas.css` es solo del indice |
-| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS: `tablero` para la propuesta 1, `indice` para la 2, `cuadra` para la 3 (ver [[FUENTES]]) |
+| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS: `tablero` para la propuesta 1, `indice` para la 2, `cuadra` para la 3, `tirilla` para la 4 (ver [[FUENTES]]) |
 
 ## Diseno
 
@@ -67,7 +67,7 @@ Lo que falta se escribe como marcador visible, nunca como un dato inventado:
 
 | Marcador | Donde | Pendiente |
 |---|---|---|
-| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html`; 48 en `propuestas/2-tu-tiquete/index.html` y la constante `NUMERO` de su `js/caja.js`; 48 en `propuestas/3-abre-la-persiana/index.html` y la constante `NUMERO` de su `js/persiana.js` | WEB-03 |
+| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html`; 48 en `propuestas/2-tu-tiquete/index.html` y la constante `NUMERO` de su `js/caja.js`; 48 en `propuestas/3-abre-la-persiana/index.html` y la constante `NUMERO` de su `js/persiana.js`; 48 en `propuestas/4-la-tirilla/index.html` y la constante `NUMERO` de su `js/tirilla.js` | WEB-03 |
 | `<precio por definir>` | 3 ediciones | WEB-04 |
 | `VIDEO_1` a `VIDEO_4` | Seccion de videos | WEB-06 |
 | `<token>` | Comentario en el `<head>` de inicio y politica | WEB-09 |
@@ -87,7 +87,7 @@ es una copia completa del sitio en su carpeta, con un aviso amarillo arriba ("Pr
 | 1 | Tablero y Tiquete | `propuestas/1-tablero-tiquete/` | Publicada 2026-12-20 |
 | 2 | Tu tiquete | `propuestas/2-tu-tiquete/` | Publicada 2026-12-20 |
 | 3 | Abre la persiana | `propuestas/3-abre-la-persiana/` | Publicada 2026-12-20 |
-| 4 | La Tirilla | - | Por hacer |
+| 4 | La Tirilla | `propuestas/4-la-tirilla/` | Publicada 2026-12-20 |
 
 ### Propuesta 1: Tablero y Tiquete
 
@@ -183,6 +183,44 @@ cartulina y tiquete. Lo unico llamativo es la persiana y la cuadra; lo demas es 
   cartulina `#f2c12e` solo de fondo con texto carbon, WhatsApp `#1e7a4c`. Letras del sistema (rotulos en Segoe UI
   o system-ui peso 900 con sombra azul; tiquetes en mono).
 - **Celular:** barra fija de WhatsApp abajo hasta 960 px; menu y cuadras se deslizan de lado.
+
+### Propuesta 4: La Tirilla
+
+Un dia completo del negocio impreso en una sola tirilla de caja que sale de la ranura de una impresora. El scroll es
+el reloj de la jornada: cada seccion es una transaccion con su hora. El azul de la marca es la tinta del supervisor:
+sellos, huellas y notas al margen.
+
+| Hora | Ancla | Seccion |
+|---|---|---|
+| 05:58 | `#inicio` | Apertura de caja: cabeza de tiquete, "UN POS / PARA CADA / NEGOCIO" impreso en tres lineas |
+| 07:30 | `#negocios` | Catalogo de perfiles: 7 subtotales `<details>` con los 40 renglones numerados (`generar-perfiles.py ... tirilla`) |
+| 14:12 | `#diferencias` | Se cae el internet: venta #0147 de ejemplo impresa sin conexion; el LED de la impresora se apaga |
+| 16:40 | `#plata` | Cuida tu plata: descuento de ejemplo con sello azul "Autorizado · Administrador" |
+| 18:05 | `#bitacora` | "Intenta alterar la tirilla": 4 registros con huella SHA-256 encadenada |
+| 19:30 | `#ademas` | Las otras 5 diferencias como renglones, con QR de ejemplo |
+| 20:10 | `#modulos` | Teclado de funcion F1 a F10 que imprime la lista de cada grupo |
+| 22:40 | `#ediciones` | Informe Z: Basica, Pro (acumula) y Plus (dos tirillas, Caja 01 y Caja 02), con `<precio por definir>` |
+| 22:50 | `#videos` | Pantalla del cliente: 4 pantallas verticales con enlace |
+| 23:00 | `#preguntas` | Letra menuda: 9 notas al pie; la de las claves con recuadro "Importante" |
+| 23:05 | `#contacto` | Fin de rollo con franja rosada, "Corta aqui" y el desprendible de WhatsApp |
+
+- **Escritorio:** tres columnas: la hora fija a la izquierda (riel del reloj, `position: sticky`), la tirilla de
+  36rem en el centro y las notas al margen en tinta azul a la derecha. El perfil del negocio se imprime al margen
+  como un segundo tiquete grapado.
+- **Celular:** la tirilla a todo lo ancho, la hora como renglon azul y las notas dentro del papel; el reloj de la
+  barra de arriba cambia con la seccion; el perfil se imprime debajo del renglon tocado; barra de WhatsApp abajo.
+- **Codigos de barras** Code 39 en SVG que codifican el nombre de la seccion (APERTURA, PERFILES, EVENTOS,
+  TECLADO, INFORME Z, LETRA MENUDA, HGPROK). Quedan dibujados en el HTML; son decorativos (`aria-hidden`).
+- **JavaScript** (`js/tirilla.js`, unos 9 KB, sin librerias): imprime el perfil, pone el negocio en los botones de
+  WhatsApp, recalcula las huellas con `crypto.subtle` (las mismas que se calcularon al armar la pagina), maneja el
+  teclado, el reloj y el LED. No guarda nada. Sin el: cada negocio abre WhatsApp, el teclado usa enlaces `#g-01`
+  con `:target`, la bitacora muestra sus huellas y un texto explica que pasa si se altera.
+- **Colores:** mostrador `#111316`, carbon `#1c1f24`, papel `#f3f0e7`, tinta `#1f1d1a` y `#625e55`, azul
+  `#3a6ea5` y `#7fa6d1`, WhatsApp `#1e7a4c`, fin de rollo `#d9718f` (texto `#8e3553`), rojo `#b83a26` solo para
+  "No cuadra". Letras del sistema: mono para titulos, horas y montos; sans para leer.
+- **Movimiento:** el titulo se imprime al cargar con `steps(6)`; mini tiquetes, informes, demo y desprendible se
+  imprimen al entrar en pantalla y el sello cae, donde hay `animation-timeline`. Con `prefers-reduced-motion`
+  todo queda quieto.
 
 ## Reglas de contenido
 

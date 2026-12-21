@@ -147,6 +147,7 @@ no hay tiquete que se imprima ni pruebas que tocar. Lleva un solo archivo propio
 librerias, sin cookies, sin enviar nada a ningun lado). La CSP de `_headers` ya lo permite (`script-src 'self'`).
 La pagina se lee completa sin el: cada negocio es un enlace de WhatsApp y cada prueba muestra su estado final.
 La propuesta 3 tambien lleva uno, mucho mas chico (`js/persiana.js`, menos de 2 KB): solo pone el negocio
-abierto en los botones de WhatsApp; sin el la pagina queda igual.
+abierto en los botones de WhatsApp; sin el la pagina queda igual. La propuesta 4 lleva `js/tirilla.js`
+(unos 9 KB): perfil, demostracion de la bitacora con SHA-256 del navegador, teclado y reloj; sin el todo se lee.
 El buscador es un campo que filtra la lista en la pagina; no es un formulario y no manda datos. Si el equipo
 elige esta propuesta, hay que cambiar [[#HTML y CSS planos, sin JavaScript]] para el sitio principal.

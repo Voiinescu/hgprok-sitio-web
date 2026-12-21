@@ -7,6 +7,8 @@ El .cs esta en el repositorio del POS: src/HGprok.Dominio/Negocios/CatalogoPerfi
           en atributos data-* (unidad, modulos, impuestos y claves del POS) que lee js/caja.js.
   cuadra: propuesta 3, se pega en la seccion #negocios. Cada negocio es un <details> con sus interruptores
           (unidad y modulos) y un enlace de WhatsApp con su nombre.
+  tirilla: propuesta 4, se pega en la seccion #negocios. Cada familia es un subtotal <details> y cada negocio
+          un renglon numerado que enlaza a WhatsApp, con su unidad y modulos en data-* para js/tirilla.js.
 """
 import re
 import sys
@@ -61,8 +63,8 @@ impuestos = [
 ]
 
 formato = sys.argv[2] if len(sys.argv) > 2 else "tablero"
-if formato not in ("tablero", "indice", "cuadra"):
-    sys.exit("Formato desconocido: usa tablero, indice o cuadra")
+if formato not in ("tablero", "indice", "cuadra", "tirilla"):
+    sys.exit("Formato desconocido: usa tablero, indice, cuadra o tirilla")
 
 perfiles = patron.findall(fuente)
 if len(perfiles) != 40:
@@ -137,12 +139,39 @@ def cuadra():
     print("\n".join(salida))
 
 
+def tirilla():
+    from urllib.parse import quote
+    salida = []
+    n = 0
+    for clave, ancla, titulo in familias:
+        del_grupo = [p for p in perfiles if p[1] == clave]
+        salida.append(f'<details class="subtotal" id="sub-{ancla}">')
+        salida.append(f'  <summary><span class="st-nombre">{html.escape(titulo)}</span><span class="st-puntos" aria-hidden="true"></span><span class="st-cuenta">{len(del_grupo):02d}</span></summary>')
+        salida.append('  <ol class="renglones">')
+        for tipo, _, nombre, unidad, mods, _caps in del_grupo:
+            n += 1
+            lista = lista_modulos(tipo, mods)
+            texto = quote(f"Hola, mi negocio es: {nombre}. Quiero saber más de HGprok", safe="")
+            salida.append(
+                f'    <li><a class="negocio" href="https://wa.me/<numero>?text={texto}" rel="noopener"'
+                f' data-unidad="{unidades[unidad]}"'
+                f' data-modulos="{html.escape("|".join(modulos[m] for m in lista))}">'
+                f'<span class="ng-num">{n:02d}</span><span class="ng-nombre">{html.escape(nombre)}</span></a></li>')
+        salida.append('  </ol>')
+        salida.append('</details>')
+    print("\n".join(salida))
+
+
 if formato == "indice":
     indice()
     sys.exit(0)
 
 if formato == "cuadra":
     cuadra()
+    sys.exit(0)
+
+if formato == "tirilla":
+    tirilla()
     sys.exit(0)
 
 salida = []
