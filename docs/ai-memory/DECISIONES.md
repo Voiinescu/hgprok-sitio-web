@@ -25,6 +25,9 @@ Cada decision con su fecha y su porque. Lo que no esta aqui sigue siendo propues
 | 2026-12-20 | [[#Los datos salen de las bovedas y el codigo del POS]] | decision |
 | 2026-12-20 | [[#GitHub Pages en un repositorio publico]] | decision |
 | 2026-12-20 | [[#Rutas de la 404 con la carpeta del repositorio]] | decision |
+| 2026-12-20 | [[#Cuatro propuestas de rediseno en la carpeta propuestas]] | decision |
+| 2026-12-20 | [[#Letras del sistema para el tablero y el tiquete]] | propuesta |
+| 2026-12-20 | [[#Perfiles de los 40 negocios generados del catalogo del POS]] | decision |
 | 2026-12-20 | [[#Correo privado de GitHub en los commits]] | decision |
 | 2026-12-20 | [[#La boveda va en docs/ai-memory]] | decision |
 
@@ -105,3 +108,33 @@ Quien se sume debe hacer lo mismo ([[EQUIPO]]).
 
 **2026-12-20 (decision).** Igual que el POS y el Panel: `docs/ai-memory/` con indice, estado, pendientes,
 decisiones, guias y bitacora, y un `CLAUDE.md` en la raiz para los asistentes de IA.
+
+## Cuatro propuestas de rediseno en la carpeta propuestas
+
+**2026-12-20 (decision, Maikol).** Cuatro agentes de diseno propusieron, cada uno por su lado, un rediseno del
+sitio: "Tablero y Tiquete" (identidad), "Tu tiquete" (interaccion), "Abre la persiana" (comerciante colombiano)
+y "La Tirilla" (experimental). Se implementan una por una para compararlas en el navegador antes de elegir.
+Cada una va completa en su carpeta, `propuestas/1-tablero-tiquete/`, `propuestas/2-.../`, con un indice en
+`propuestas/index.html` (https://voiinescu.github.io/hgprok-sitio-web/propuestas/). Asi el equipo las ve con un enlace, tambien en el
+celular, y la pagina principal no cambia hasta elegir. Se sigue con una sola rama, `main` ([[EQUIPO]]). Cada
+copia lleva un aviso amarillo arriba y `<meta name="robots" content="noindex">` para que no salga en buscadores
+(el `robots.txt` no sirve aqui porque GitHub Pages lo pondria dentro de `/hgprok-sitio-web/`, no en la raiz del
+dominio). Las propuestas son publicas para quien tenga el enlace; no llevan nada privado. Al elegir, la ganadora
+pasa a la raiz sin el aviso ni el `noindex` y se borra `propuestas/`. Antes se habia pensado una rama por
+propuesta, pero GitHub Pages publica una sola rama y el equipo no las podria ver.
+
+## Letras del sistema para el tablero y el tiquete
+
+**2026-12-20 (propuesta, con la propuesta 1).** El agente pedia Archivo e IBM Plex Mono alojadas en el sitio.
+Para eso habia que descargar los archivos de fuentes, y la regla es no cargar nada de otros sitios. Se usan
+letras que ya trae cada equipo: Bahnschrift (Windows) o Roboto Condensed (Android) para el tablero, y Cascadia
+Mono, Consolas o Roboto Mono para el tiquete. Pesa cero. Si se elige esta propuesta y se quiere una letra
+igual en todos los equipos, alojar Archivo (licencia OFL) en `fonts/` es la siguiente opcion; descargarla lo
+decide el equipo.
+
+## Perfiles de los 40 negocios generados del catalogo del POS
+
+**2026-12-20 (decision).** Lo que muestra cada tiquete de negocio (unidad de venta y modulos propios) sale tal
+cual de las listas de `Definir(...)` en `CatalogoPerfilesNegocio.cs` del POS, con `herramientas/generar-perfiles.py`.
+No se escribe a mano: en la propuesta del agente, por ejemplo, la ferreteria salia sin venta por peso y en el
+POS si la tiene. Si el POS cambia un perfil, se vuelve a correr el script. Ver [[FUENTES]].

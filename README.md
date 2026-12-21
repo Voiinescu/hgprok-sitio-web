@@ -14,12 +14,17 @@ Funciona en el celular y en el computador. Se puede compartir tal cual con el eq
 |---|---|
 | Inicio | https://voiinescu.github.io/hgprok-sitio-web/ |
 | Política de datos | https://voiinescu.github.io/hgprok-sitio-web/politica-de-datos.html |
+| Propuestas de diseño | https://voiinescu.github.io/hgprok-sitio-web/propuestas/ |
 | Repositorio | https://github.com/Voiinescu/hgprok-sitio-web |
 
 Para verlo sin internet, en tu propio equipo, basta con abrir `index.html` con el navegador.
 
 > Hoy es una **versión preliminar**: los precios, el número de WhatsApp y los enlaces de los videos son
 > marcadores, y la política de datos espera la revisión legal. Ver [lo que falta](#lo-que-falta).
+
+**Rediseño en revisión:** en `/propuestas/` están las propuestas de diseño para el nuevo sitio, cada una
+completa y con un aviso amarillo arriba. Ábrelas en el celular y en el computador y cuéntanos cuál te gusta.
+La página principal no cambia hasta que el equipo elija.
 
 ## Qué tiene
 
@@ -55,6 +60,8 @@ Aparte está la **política de datos**, basada en el borrador del piloto.
 | `_headers` | Cabeceras de seguridad, solo si algún día se pasa a Cloudflare Pages |
 | `.nojekyll` | Le dice a GitHub Pages que sirva los archivos tal cual |
 | `docs/ai-memory/` | Bóveda del proyecto: estado, pendientes, decisiones, guías y bitácora |
+| `propuestas/` | Propuestas de rediseño, una carpeta por propuesta, sin aparecer en buscadores |
+| `herramientas/generar-perfiles.py` | Arma la lista de los 40 negocios desde el catálogo del POS |
 
 ## Cómo cambiar algo
 

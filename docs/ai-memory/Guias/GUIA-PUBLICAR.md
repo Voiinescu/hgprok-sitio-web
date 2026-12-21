@@ -39,12 +39,12 @@ Select-String -Path *.html -Pattern '<numero>|VIDEO_\d|precio por definir|&lt;|<
 
 ### Numero de WhatsApp (WEB-03)
 
-En `index.html`, cambiar `<numero>` en los 7 enlaces por el numero con indicativo de Colombia, sin `+`, sin
+En `index.html`, cambiar `<numero>` en todos los enlaces (7 en la pagina principal, 14 en la copia de `propuestas/` con el diseno "Tablero y Tiquete") por el numero con indicativo de Colombia, sin `+`, sin
 espacios ni guiones: `57` seguido de los diez digitos. Lo que va despues de `?text=` es el mensaje que llega ya
 escrito; no se toca.
 
 Con un buscar y reemplazar del editor (buscar `wa.me/<numero>`, reemplazar por `wa.me/57XXXXXXXXXX`) se cambian
-los 7 de una vez. Despues, probar un boton desde el celular.
+todos de una vez. Despues, probar un boton desde el celular.
 
 ### Precios (WEB-04)
 

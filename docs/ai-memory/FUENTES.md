@@ -10,6 +10,7 @@ Rutas relativas a cada repositorio. El POS es privado: quien no tenga acceso le 
 | Dato del sitio | Fuente | Que dice |
 |---|---|---|
 | Los 40 negocios y sus nombres | `src/HGprok.Dominio/Negocios/CatalogoPerfilesNegocio.cs` | Nombre de cada perfil, tal cual se ve en el POS (por ejemplo "Optica y consultorio", "Club, gimnasio y canchas") |
+| Unidad de venta y modulos propios de cada negocio (tiquetes de perfil y portada, propuesta 1) | El mismo archivo, la lista de modulos de cada `Definir(...)`; la portada usa ademas `Cap.VentaPorPeso` y `Cap.TarifaPorHora` | Se genera con `herramientas/generar-perfiles.py <ruta del .cs>`. Nombres en lenguaje simple (por ejemplo `Series` = "Seriales e IMEI", `Pedidos` = "Preventa por rutas"). Se omite "Recetas" en peluqueria, tatuajes y floristeria porque ahi no se entiende como receta de cocina. Leido el 2026-12-20 |
 | Las siete familias y cuantos hay en cada una | `docs/ai-memory/Productos/POSLaboratorio/Dominio/Negocios.md` (`CategoriaNegocio`) | Viveres 8, comercio general 17, construccion 5, gastronomia 3, servicios 3, mayoristas 3, hospedajes 1 |
 | Se adapta al negocio, sin internet, cuida la plata, ley colombiana, mensajes cortos | `docs/ai-memory/PROYECTO.md` | "Lo que lo hace distinto" |
 | Modulos por grupo | `docs/ai-memory/ACTUAL.md` y `Productos/POSLaboratorio/Modulos.md` | Solo lo marcado como hecho |

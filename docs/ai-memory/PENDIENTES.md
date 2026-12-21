@@ -21,3 +21,4 @@ Codigos `WEB-xx`. Actualizado el 2026-12-20.
 | WEB-10 | Invitar al equipo como colaboradores del repositorio | Maikol | **En curso** 2026-12-20 | Settings > Collaborators > Add people, con el usuario de GitHub de cada uno | - |
 | WEB-11 | `og:url`, `og:image` y `sitemap.xml` con la direccion definitiva | Maikol | **Abierto** | Hacerlo cuando la direccion ya no cambie | WEB-08 |
 | WEB-12 | Proteger `main` y firmar commits, como en el Panel | Maikol | **Propuesta** | Decidirlo cuando haya mas de una persona editando | WEB-10 |
+| WEB-13 | Redisenar el sitio: implementar las cuatro propuestas una por una y elegir | Maikol | **En curso** 2026-12-20 | Propuesta 1 "Tablero y Tiquete" publicada en `propuestas/1-tablero-tiquete/` ([[Bitacora/2026-12-20-propuesta-1-tablero-tiquete\|bitacora]]); revisarla y seguir con la 2 | Revision de Maikol y el equipo |

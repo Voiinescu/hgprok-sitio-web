@@ -15,6 +15,7 @@ redes (MKT-01 del POS). No vende en linea, no tiene formularios ni descargas.
 | Inicio | `index.html` | Todo el contenido comercial, en una sola pagina con menu de anclas |
 | Politica de datos | `politica-de-datos.html` | Texto basado en el borrador del Panel del 2026-12-15, pasado a "tu" |
 | No encontrada | `404.html` | La muestra GitHub Pages en cualquier direccion que no existe |
+| Propuestas de diseno | `propuestas/index.html` y una carpeta por propuesta | Vista previa del rediseno para el equipo, con `noindex`; ver [[#Propuestas de rediseno]] |
 
 ## Secciones de la pagina de inicio
 
@@ -44,6 +45,8 @@ Todo el detalle de cada dato y su fuente: [[FUENTES]].
 | `README.md` | Presentacion del repositorio en GitHub |
 | `CLAUDE.md` | Reglas para los asistentes de IA |
 | `docs/ai-memory/` | Esta boveda |
+| `propuestas/` | Las propuestas de rediseno, cada una con sus propias paginas, CSS e imagen; `propuestas.css` es solo del indice |
+| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS (ver [[FUENTES]]) |
 
 ## Diseno
 
@@ -64,13 +67,61 @@ Lo que falta se escribe como marcador visible, nunca como un dato inventado:
 
 | Marcador | Donde | Pendiente |
 |---|---|---|
-| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html` | WEB-03 |
+| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html` | WEB-03 |
 | `<precio por definir>` | 3 ediciones | WEB-04 |
 | `VIDEO_1` a `VIDEO_4` | Seccion de videos | WEB-06 |
 | `<token>` | Comentario en el `<head>` de inicio y politica | WEB-09 |
 | `<NIT>`, `<direccion>`, `<correo de contacto para datos>`, `<plazo>`, `<fecha de aprobacion>`, `<forma de aceptacion...>`, `<datos que agreguen el Gestor...>` | Politica | WEB-07 |
 
 Como cambiarlos: [[Guias/GUIA-PUBLICAR]].
+
+## Propuestas de rediseno
+
+Desde el 2026-12-20 (WEB-13). Indice: https://voiinescu.github.io/hgprok-sitio-web/propuestas/. Cada propuesta
+es una copia completa del sitio en su carpeta, con un aviso amarillo arriba ("Propuesta de diseno N de 4") y
+`noindex`. La pagina principal no cambia hasta elegir. Ver
+[[DECISIONES#Cuatro propuestas de rediseno en la carpeta propuestas]].
+
+| N | Propuesta | Carpeta | Estado |
+|---|---|---|---|
+| 1 | Tablero y Tiquete | `propuestas/1-tablero-tiquete/` | Publicada 2026-12-20 |
+| 2 | Tu tiquete | - | Por hacer |
+| 3 | Abre la persiana | - | Por hacer |
+| 4 | La Tirilla | - | Por hacer |
+
+### Propuesta 1: Tablero y Tiquete
+
+El emblema HG es letra blanca sobre negro, como el tablero de pano con letras plasticas de las panaderias. Dos
+materiales:
+
+- **Tablero** = la voz. Pano carbon `#16181c` con surcos horizontales hechos con CSS, letras blancas
+  condensadas en mayuscula. Portada, negocios, videos y contacto.
+- **Tiquete** = la prueba. Papel `#f4f1ea` con borde dentado, letra monoespaciada, renglones con guiones.
+  Diferencias, perfiles de negocio y la portada.
+- **Corte diagonal** entre tablero y papel, con el quiebre del trazo que corta la G del emblema.
+- **Colores:** azul `#3a6ea5` (el del POS) para marcas y numeros; amarillo tiza `#f2c230` solo sobre carbon
+  (subrayado de la portada, cuentas, aviso de propuesta); rojo sello `#b5301f` solo en sellos; WhatsApp `#1e7a4c`.
+- **Letras del sistema, sin descargar fuentes:** tablero con Bahnschrift (Windows) o Roboto Condensed
+  (Android); tiquete con Cascadia Mono, Consolas o Roboto Mono; texto con Segoe UI o Roboto. Ver
+  [[DECISIONES#Letras del sistema para el tablero y el tiquete]].
+- **Movimiento sin JavaScript.** La palabra de la portada y su tiquete cambian con animacion CSS cada 2,8 s,
+  dos vueltas, y quedan en "negocio"; se pausan con el puntero o el foco. Los renglones del tiquete se
+  "imprimen" al entrar en pantalla y el sello cae, solo donde el navegador soporta `animation-timeline`. Con
+  `prefers-reduced-motion` todo queda quieto.
+- **Celular primero.** Margen de 16 px; barra fija de WhatsApp abajo hasta 960 px; fichas de familias y
+  habladores se deslizan de lado; videos de dos en dos y de cuatro en escritorio. En escritorio el tiquete de
+  la portada cuelga girado y el de diferencias lleva notas al margen.
+
+| Ancla | Seccion | Que dice | De donde sale |
+|---|---|---|---|
+| `#inicio` | Portada (tablero) | "Un POS para cada ___": la palabra cambia entre panaderia, ferreteria, drogueria, barberia, fruver, hotel y parqueadero, y un tiquete al lado muestra lo que ese negocio enciende (3 si y 2 no). Al final queda "negocio" | Perfiles de `CatalogoPerfilesNegocio`; `PROYECTO.md` del POS |
+| `#negocios` | El tablero completo | Los 40 negocios numerados 01 a 40 por familia; cada uno abre su tiquete de perfil con la unidad de venta y sus modulos | `CatalogoPerfilesNegocio`, generado con `herramientas/generar-perfiles.py` |
+| `#diferencias` | Por que HGprok (tiquete) | Un tiquete largo con ocho renglones, un ejemplo de venta anulada con sello y notas al margen en escritorio | `PROYECTO.md`, `ACTUAL.md` y bitacora de videos del POS |
+| `#modulos` | Modulos | Indice de diez capitulos; en escritorio se ven todos abiertos | `ACTUAL.md` y `Modulos.md` del POS |
+| `#ediciones` | Ediciones | Tres habladores de gondola colgados de un riel, con `<precio por definir>` | Regla LIC-11 en `DECISIONES.md` del POS |
+| `#videos` | Videos (tablero) | Cuatro pantallas verticales con duracion real; enlaces `VIDEO_1` a `VIDEO_4` | Bitacora de videos del POS (2026-12-19) |
+| `#preguntas` | Lo que nos preguntan en el mostrador | Nueve preguntas con `<details>`; la de las claves va con borde de sello | Varias; ver [[FUENTES]] |
+| `#contacto` | Que negocio tienes (tablero) | Siete letreros, uno por familia, que abren WhatsApp con el mensaje ya escrito | - |
 
 ## Reglas de contenido
 

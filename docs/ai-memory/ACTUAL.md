@@ -27,6 +27,8 @@ Esta en linea, pero todavia no sirve para vender en serio:
 
 1. Invitar al equipo como colaboradores del repositorio (WEB-10, Maikol).
 2. Llevar al equipo las decisiones de WEB-03 a WEB-08.
+3. Rediseno (WEB-13): la propuesta 1 "Tablero y Tiquete" se ve en https://voiinescu.github.io/hgprok-sitio-web/propuestas/1-tablero-tiquete/
+   para revisarla con el equipo. La pagina principal sigue siendo la primera version.
 
 ## Bloqueado
 

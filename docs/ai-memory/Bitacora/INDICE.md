@@ -22,3 +22,4 @@ Quien: nombre. Pendiente: WEB-xx.
 | 2026-12-20 | [[2026-12-20-primera-version]] | Maikol (con Claude) | Sitio en HTML y CSS planos con todas las secciones y la politica de datos (WEB-01). |
 | 2026-12-20 | [[2026-12-20-publicacion-github-pages]] | Maikol (con Claude) | Repositorio publico, GitHub Pages, rutas de la 404 y revision en linea (WEB-02). |
 | 2026-12-20 | [[2026-12-20-readme-y-boveda]] | Maikol (con Claude) | README con el enlace publicado y esta boveda. |
+| 2026-12-20 | [[2026-12-20-propuesta-1-tablero-tiquete]] | Maikol (con Claude) | Rediseno "Tablero y Tiquete" en `propuestas/1-tablero-tiquete/`, con los perfiles reales de los 40 negocios (WEB-13). |
