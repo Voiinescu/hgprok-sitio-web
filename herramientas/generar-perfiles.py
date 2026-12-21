@@ -1,8 +1,10 @@
 """Arma el bloque HTML de los 40 negocios (tiquetes de perfil) desde el catalogo del POS.
 
-Uso:  python -X utf8 herramientas/generar-perfiles.py <ruta a CatalogoPerfilesNegocio.cs> > negocios.html
+Uso:  python -X utf8 herramientas/generar-perfiles.py <ruta a CatalogoPerfilesNegocio.cs> [tablero|indice] > negocios.html
 El .cs esta en el repositorio del POS: src/HGprok.Dominio/Negocios/CatalogoPerfilesNegocio.cs
-El resultado se pega en index.html de la propuesta, dentro de la seccion #negocios.
+  tablero (por defecto): propuesta 1, se pega en la seccion #negocios.
+  indice: propuesta 2, se pega en la portada (#inicio). Cada negocio es un enlace de WhatsApp con sus datos
+          en atributos data-* (unidad, modulos, impuestos y claves del POS) que lee js/caja.js.
 """
 import re
 import sys
@@ -44,13 +46,68 @@ unidades = {
 sin_recetas = {"PeluqueriaBarberiaSalonBelleza", "EstudioTatuajes", "Floristeria"}
 
 patron = re.compile(
-    r'Definir\(TipoNegocio\.(\w+), CategoriaNegocio\.(\w+), "([^"]+)", UnidadMedida\.(\w+),\s*\[([^\]]*)\]',
+    r'Definir\(TipoNegocio\.(\w+), CategoriaNegocio\.(\w+), "([^"]+)", UnidadMedida\.(\w+),\s*\[([^\]]*)\],\s*\[([^\]]*)\]',
     re.S,
 )
+
+impuestos = [
+    ("ProductosExcluidosIva", "Productos excluidos de IVA"),
+    ("ImpuestoConsumoRestaurante", "Impuesto al consumo"),
+    ("ImpuestoLicores", "Impuesto a los licores"),
+    ("ImpuestoSaludables", "Impuestos saludables"),
+    ("ImpuestoBolsaPlastica", "Impuesto a la bolsa plástica"),
+]
+
+formato = sys.argv[2] if len(sys.argv) > 2 else "tablero"
+if formato not in ("tablero", "indice"):
+    sys.exit("Formato desconocido: usa tablero o indice")
 
 perfiles = patron.findall(fuente)
 if len(perfiles) != 40:
     sys.exit(f"Se esperaban 40 perfiles y hay {len(perfiles)}")
+
+def lista_modulos(tipo, mods):
+    lista = [m.strip().removeprefix("Mod.") for m in mods.split(",") if m.strip()]
+    if tipo in sin_recetas:
+        lista = [m for m in lista if m != "Recetas"]
+    faltan = [m for m in lista if m not in modulos]
+    if faltan:
+        sys.exit(f"Sin nombre para {faltan} en {tipo}")
+    return lista
+
+
+def indice():
+    from urllib.parse import quote
+    salida = []
+    for clave, ancla, titulo in familias:
+        del_grupo = [p for p in perfiles if p[1] == clave]
+        salida.append(f'<section class="familia" id="fam-{ancla}" data-familia="{ancla}" aria-labelledby="t-{ancla}">')
+        salida.append(f'  <h3 id="t-{ancla}">{html.escape(titulo)} <span class="cuenta">{len(del_grupo)}</span></h3>')
+        salida.append('  <ul class="negocios">')
+        for tipo, _, nombre, unidad, mods, caps in del_grupo:
+            lista = lista_modulos(tipo, mods)
+            capacidades = [c.strip().removeprefix("Cap.") for c in caps.split(",") if c.strip()]
+            if tipo in sin_recetas:
+                capacidades = [c for c in capacidades if c != "RecetaEscandallo"]
+            claves = list(lista) + capacidades
+            if "SinInventarioFisico" not in capacidades:
+                claves.append("Mercancia")
+            tasas = ["IVA"] + [t for c, t in impuestos if c in capacidades]
+            texto = quote(f"Hola, mi negocio es: {nombre}. Quiero saber más de HGprok", safe="")
+            salida.append(
+                f'    <li><a class="negocio" href="https://wa.me/<numero>?text={texto}" rel="noopener"'
+                f' data-unidad="{unidades[unidad]}"'
+                f' data-modulos="{html.escape("|".join(modulos[m] for m in lista))}"'
+                f' data-impuestos="{html.escape("|".join(tasas))}"'
+                f' data-claves="{" ".join(claves)}">{html.escape(nombre)}</a></li>')
+        salida.append('  </ul>')
+        salida.append('</section>')
+    print("\n".join(salida))
+
+
+if formato == "indice":
+    indice()
+    sys.exit(0)
 
 salida = []
 numero = 0
@@ -59,14 +116,9 @@ for clave, ancla, titulo in familias:
     salida.append(f'<section class="familia" id="familia-{ancla}" aria-labelledby="titulo-{ancla}">')
     salida.append(f'  <h3 class="rotulo" id="titulo-{ancla}">{html.escape(titulo)} <span class="cuenta">{len(del_grupo):02d}</span></h3>')
     salida.append('  <ol class="menu-tablero">')
-    for tipo, _, nombre, unidad, mods in del_grupo:
+    for tipo, _, nombre, unidad, mods, _caps in del_grupo:
         numero += 1
-        lista = [m.strip().removeprefix("Mod.") for m in mods.split(",") if m.strip()]
-        if tipo in sin_recetas:
-            lista = [m for m in lista if m != "Recetas"]
-        faltan = [m for m in lista if m not in modulos]
-        if faltan:
-            sys.exit(f"Sin nombre para {faltan} en {tipo}")
+        lista = lista_modulos(tipo, mods)
         salida.append('    <li><details>')
         salida.append(f'      <summary><span class="nombre">{html.escape(nombre)}</span><span class="guia" aria-hidden="true"></span><span class="num">{numero:02d}</span></summary>')
         salida.append('      <div class="mini-tiquete">')

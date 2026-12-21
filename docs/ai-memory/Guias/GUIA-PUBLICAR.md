@@ -39,7 +39,7 @@ Select-String -Path *.html -Pattern '<numero>|VIDEO_\d|precio por definir|&lt;|<
 
 ### Numero de WhatsApp (WEB-03)
 
-En `index.html`, cambiar `<numero>` en todos los enlaces (7 en la pagina principal, 14 en la copia de `propuestas/` con el diseno "Tablero y Tiquete") por el numero con indicativo de Colombia, sin `+`, sin
+En `index.html`, cambiar `<numero>` en todos los enlaces (7 en la pagina principal, 48 en la propuesta 2 mas la constante `NUMERO` de su `js/caja.js`, 14 en la copia de `propuestas/` con el diseno "Tablero y Tiquete") por el numero con indicativo de Colombia, sin `+`, sin
 espacios ni guiones: `57` seguido de los diez digitos. Lo que va despues de `?text=` es el mensaje que llega ya
 escrito; no se toca.
 

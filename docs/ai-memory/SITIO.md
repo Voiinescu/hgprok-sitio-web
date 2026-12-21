@@ -46,7 +46,7 @@ Todo el detalle de cada dato y su fuente: [[FUENTES]].
 | `CLAUDE.md` | Reglas para los asistentes de IA |
 | `docs/ai-memory/` | Esta boveda |
 | `propuestas/` | Las propuestas de rediseno, cada una con sus propias paginas, CSS e imagen; `propuestas.css` es solo del indice |
-| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS (ver [[FUENTES]]) |
+| `herramientas/generar-perfiles.py` | Arma el bloque de los 40 negocios desde `CatalogoPerfilesNegocio.cs` del POS: `tablero` para la propuesta 1, `indice` para la 2 (ver [[FUENTES]]) |
 
 ## Diseno
 
@@ -67,7 +67,7 @@ Lo que falta se escribe como marcador visible, nunca como un dato inventado:
 
 | Marcador | Donde | Pendiente |
 |---|---|---|
-| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html` | WEB-03 |
+| `<numero>` en `https://wa.me/<numero>` | 7 enlaces en `index.html`; 14 en `propuestas/1-tablero-tiquete/index.html`; 48 en `propuestas/2-tu-tiquete/index.html` y la constante `NUMERO` de su `js/caja.js` | WEB-03 |
 | `<precio por definir>` | 3 ediciones | WEB-04 |
 | `VIDEO_1` a `VIDEO_4` | Seccion de videos | WEB-06 |
 | `<token>` | Comentario en el `<head>` de inicio y politica | WEB-09 |
@@ -85,7 +85,7 @@ es una copia completa del sitio en su carpeta, con un aviso amarillo arriba ("Pr
 | N | Propuesta | Carpeta | Estado |
 |---|---|---|---|
 | 1 | Tablero y Tiquete | `propuestas/1-tablero-tiquete/` | Publicada 2026-12-20 |
-| 2 | Tu tiquete | - | Por hacer |
+| 2 | Tu tiquete | `propuestas/2-tu-tiquete/` | Publicada 2026-12-20 |
 | 3 | Abre la persiana | - | Por hacer |
 | 4 | La Tirilla | - | Por hacer |
 
@@ -122,6 +122,36 @@ materiales:
 | `#videos` | Videos (tablero) | Cuatro pantallas verticales con duracion real; enlaces `VIDEO_1` a `VIDEO_4` | Bitacora de videos del POS (2026-12-19) |
 | `#preguntas` | Lo que nos preguntan en el mostrador | Nueve preguntas con `<details>`; la de las claves va con borde de sello | Varias; ver [[FUENTES]] |
 | `#contacto` | Que negocio tienes (tablero) | Siete letreros, uno por familia, que abren WhatsApp con el mensaje ya escrito | - |
+
+### Propuesta 2: Tu tiquete
+
+La pagina es una caja abierta que imprime el tiquete del negocio del visitante mientras la recorre. Tres
+tiempos: elegir, probar y cerrar caja. Es la unica propuesta con JavaScript: un archivo propio,
+`js/caja.js`, sin librerias; ver [[DECISIONES#JavaScript propio en la propuesta 2]].
+
+- **Portada = los 40 negocios.** "Que negocio tienes?", un buscador que filtra mientras escribes (sin tildes),
+  fichas por familia y los 40 como indice denso. Cada negocio es un enlace de WhatsApp con su nombre; con
+  JavaScript, tocarlo imprime su tiquete: unidad de venta, modulos propios e impuestos, todo del catalogo.
+- **El tiquete** vive en la columna derecha en escritorio (impresora carbon con ranura) y en un cajon de 56 px
+  abajo en el celular ("Tu tiquete · N lineas"), que se abre solo la primera vez. Sin JavaScript se ve un tiquete
+  de ejemplo (ferreteria) en escritorio y nada en el celular.
+- **Cuatro pruebas** que agregan una linea al tiquete: sin internet (interruptor; la barra de arriba pasa a "Sin
+  conexion"), arqueo en tres toques (descuadre en ambar, autorizacion, intento de cambiar el registro 14 que la
+  bitacora delata en rojo), asistente (dos preguntas con respuesta escrita, datos de ejemplo) y pie de factura
+  con QR (decorativo, no codifica nada). Sin JavaScript cada prueba muestra su estado final.
+- **Modulos:** tablero carbon con los 50 modulos encendidos; al elegir negocio se apagan los que no usa y sale
+  "Panaderia: 28 de 50 encendidos".
+- **Ediciones:** una tabla Basica, Pro, Plus con un selector de tres posiciones; en el celular se ve una
+  edicion a la vez. El boton cambia a "Pregunta por la Plus" y el tiquete anota la edicion.
+- **Cierre de caja:** "Mandanos tu tiquete": el boton de WhatsApp lleva el negocio, la edicion y las pruebas
+  hechas, por ejemplo "Hola, mi negocio es: Panaderia. Me interesa la edicion Plus. En la pagina probe: ...".
+- **Colores:** carbon `#16181c` y `#23262d`, papel termico frio `#f3f5f7`, tinta `#2e3138`, azul `#3a6ea5` y
+  azul claro `#7fa6d1` para lo encendido, ambar `#c98a1b` para descuadre, rojo `#b83a2b` solo en la bitacora,
+  verde WhatsApp `#1e7a4c`. Letras del sistema: Bahnschrift o Segoe UI para titulos, mono para el tiquete.
+- **Movimiento:** el tiquete se imprime en 0,6 s con `steps(6)`, cada linea nueva entra en 0,22 s, los modulos
+  se apagan en 0,18 s por grupo, el QR se imprime por pasos y el tiquete "se suelta" 8 px al llegar al cierre.
+  Con `prefers-reduced-motion` todo es instantaneo y sin escritura letra a letra.
+- **Politica de datos:** el mismo texto publicado, en columna angosta y sin pruebas.
 
 ## Reglas de contenido
 

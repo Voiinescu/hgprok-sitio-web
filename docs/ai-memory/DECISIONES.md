@@ -28,6 +28,7 @@ Cada decision con su fecha y su porque. Lo que no esta aqui sigue siendo propues
 | 2026-12-20 | [[#Cuatro propuestas de rediseno en la carpeta propuestas]] | decision |
 | 2026-12-20 | [[#Letras del sistema para el tablero y el tiquete]] | propuesta |
 | 2026-12-20 | [[#Perfiles de los 40 negocios generados del catalogo del POS]] | decision |
+| 2026-12-20 | [[#JavaScript propio en la propuesta 2]] | propuesta |
 | 2026-12-20 | [[#Correo privado de GitHub en los commits]] | decision |
 | 2026-12-20 | [[#La boveda va en docs/ai-memory]] | decision |
 
@@ -138,3 +139,12 @@ decide el equipo.
 cual de las listas de `Definir(...)` en `CatalogoPerfilesNegocio.cs` del POS, con `herramientas/generar-perfiles.py`.
 No se escribe a mano: en la propuesta del agente, por ejemplo, la ferreteria salia sin venta por peso y en el
 POS si la tiene. Si el POS cambia un perfil, se vuelve a correr el script. Ver [[FUENTES]].
+
+## JavaScript propio en la propuesta 2
+
+**2026-12-20 (propuesta, con la propuesta 2).** "Tu tiquete" es una propuesta de interaccion: sin JavaScript
+no hay tiquete que se imprima ni pruebas que tocar. Lleva un solo archivo propio, `js/caja.js` (unos 15 KB, sin
+librerias, sin cookies, sin enviar nada a ningun lado). La CSP de `_headers` ya lo permite (`script-src 'self'`).
+La pagina se lee completa sin el: cada negocio es un enlace de WhatsApp y cada prueba muestra su estado final.
+El buscador es un campo que filtra la lista en la pagina; no es un formulario y no manda datos. Si el equipo
+elige esta propuesta, hay que cambiar [[#HTML y CSS planos, sin JavaScript]] para el sitio principal.
