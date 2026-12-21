@@ -1,90 +1,99 @@
 # Sitio web de HGprok
 
-Sitio estático para dar a conocer el POS HGprok. HTML y CSS planos: sin JavaScript, sin backend, sin
-fuentes ni librerías externas y sin cookies. Primera versión del 2026-12-20.
+Página pública de **HGprok**, el punto de venta de HG Technology para 40 tipos de negocio en Colombia.
+Su trabajo es uno solo: que un dueño de negocio entienda en pocos minutos qué hace HGprok, si sirve para su
+negocio, qué edición le conviene y cómo escribirnos por WhatsApp.
+
+## Abrir el sitio
+
+**https://voiinescu.github.io/hgprok-sitio-web/**
+
+Funciona en el celular y en el computador. Se puede compartir tal cual con el equipo o con clientes.
+
+| Página | Enlace |
+|---|---|
+| Inicio | https://voiinescu.github.io/hgprok-sitio-web/ |
+| Política de datos | https://voiinescu.github.io/hgprok-sitio-web/politica-de-datos.html |
+| Repositorio | https://github.com/Voiinescu/hgprok-sitio-web |
+
+Para verlo sin internet, en tu propio equipo, basta con abrir `index.html` con el navegador.
+
+> Hoy es una **versión preliminar**: los precios, el número de WhatsApp y los enlaces de los videos son
+> marcadores, y la política de datos espera la revisión legal. Ver [lo que falta](#lo-que-falta).
+
+## Qué tiene
+
+La página de inicio va de arriba abajo así:
+
+1. **Portada:** "Un POS para cada negocio" y el botón de WhatsApp.
+2. **Los 40 negocios** en sus siete familias, con los mismos nombres que muestra el POS.
+3. **Lo que nos hace diferentes:** se adapta al negocio, funciona sin internet, cuida la plata, impuestos de
+   Colombia, asistente, factura con QR, pantallas de apoyo y mensajes claros.
+4. **Módulos** por grupo: vender, cobrar, inventario, clientes, restaurantes, servicios, hospedaje,
+   mayoristas, números y administrar.
+5. **Ediciones** Básica, Pro y Plus.
+6. **Videos:** los cuatro videos verticales hechos para redes.
+7. **Preguntas frecuentes.**
+8. **Contacto** por WhatsApp.
+
+Aparte está la **política de datos**, basada en el borrador del piloto.
+
+## Cómo está hecho
+
+- HTML y CSS planos. Sin JavaScript, sin backend, sin fuentes ni librerías externas y sin cookies.
+- Pesa unos 60 KB en total y carga rápido incluso con datos móviles.
+- Pensado primero para el celular y con buen contraste.
+- Se publica gratis con GitHub Pages, desde la rama `main` y la raíz del repositorio.
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Portada, los 40 negocios, diferencias, módulos, ediciones, videos, preguntas y contacto |
-| `politica-de-datos.html` | Política de datos, basada en el borrador del 2026-12-15 del Panel |
-| `404.html` | Página de error (la usan Cloudflare Pages y GitHub Pages solas) |
+| `index.html` | Página de inicio |
+| `politica-de-datos.html` | Política de tratamiento de datos |
+| `404.html` | Página para direcciones que no existen |
 | `css/sitio.css` | Todos los estilos |
-| `img/emblema-hg.png` | Emblema de HG, copiado del POS |
-| `_headers` | Cabeceras de seguridad para Cloudflare Pages (GitHub Pages lo ignora) |
+| `img/emblema-hg.png` | Emblema de HG |
+| `_headers` | Cabeceras de seguridad, solo si algún día se pasa a Cloudflare Pages |
+| `.nojekyll` | Le dice a GitHub Pages que sirva los archivos tal cual |
+| `docs/ai-memory/` | Bóveda del proyecto: estado, pendientes, decisiones, guías y bitácora |
 
-Para verlo en tu equipo basta con abrir `index.html` en el navegador. La página 404 solo se ve bien publicada
-(ver GitHub Pages abajo).
+## Cómo cambiar algo
 
-## Cómo publicarlo gratis
-
-El sitio nunca va en el servidor del Panel. Las dos opciones dan un subdominio gratis con HTTPS.
-
-### Cloudflare Pages (recomendado)
-
-1. Crear una cuenta gratis en Cloudflare (la decide y la crea el equipo).
-2. Workers & Pages > Create > Pages > **Upload assets** y arrastrar la carpeta `Sitio-Web`
-   (sin `.git` ni `README.md`). No hace falta comando de compilación.
-3. Queda en `https://<nombre-del-proyecto>.pages.dev`.
-4. Analítica: en el panel, Web Analytics > Add a site, y elegir el proyecto. No hace falta tocar el HTML.
-
-Con Pages se aplican las cabeceras de `_headers` (CSP estricta: solo deja cargar el script de la analítica
-de Cloudflare).
-
-### GitHub Pages
-
-1. Subir la carpeta a un repositorio (el equipo decide cuál; esta copia es solo local).
-2. Settings > Pages > Deploy from a branch > `main` y carpeta `/ (root)`.
-3. Queda en `https://<usuario>.github.io/<repositorio>/`.
-4. Analítica: crear el sitio en Cloudflare Web Analytics y quitar el comentario del `<script>` en el
-   `<head>` de las dos páginas, con el `<token>` que da Cloudflare.
-
-Hoy está publicado en `https://voiinescu.github.io/hgprok-sitio-web/`. Por eso `404.html` usa rutas con
-`/hgprok-sitio-web/` delante: GitHub Pages la sirve en cualquier profundidad y con rutas relativas no encontraría
-sus estilos. Si el sitio pasa a Cloudflare Pages o a un dominio propio (en la raíz), quitar `/hgprok-sitio-web`
-de las tres rutas de ese archivo.
-
-### Con dominio propio
-
-Si el equipo compra un dominio, se conecta en Cloudflare Pages (Custom domains) o en GitHub Pages
-(Settings > Pages > Custom domain). Después conviene agregar `og:url`, `og:image` y un `sitemap.xml` con la
-dirección definitiva.
-
-## Marcadores que hay que cambiar antes de publicar
-
-| Marcador | Dónde | Cambiar por |
-|---|---|---|
-| `<numero>` en `https://wa.me/<numero>` | `index.html` (7 enlaces) | Número de WhatsApp de HG con indicativo, sin `+` ni espacios: `57` y los diez dígitos |
-| `VIDEO_1` a `VIDEO_4` | `index.html`, sección Videos | Identificador de cada video en YouTube |
-| `<precio por definir>` | `index.html`, sección Ediciones | Precio de cada edición |
-| `<token>` | Comentario en el `<head>` de las dos páginas | Solo si no se usa Cloudflare Pages |
-| `<NIT>`, `<dirección>`, `<correo de contacto para datos>`, `<plazo>`, `<fecha de aprobación>`, `<forma de aceptación...>`, `<datos que agreguen el Gestor...>` | `politica-de-datos.html` | Los datos reales, tras la revisión legal |
-| Aviso "Versión preliminar" | `politica-de-datos.html` | Quitarlo cuando la política esté aprobada |
-
-Para encontrarlos todos:
+1. Editar el archivo en tu equipo y revisarlo abriendo `index.html` en el navegador.
+2. Guardar y subir:
 
 ```powershell
-Select-String -Path *.html -Pattern '<numero>|VIDEO_\d|precio por definir|&lt;|<token>'
+git add -A
+git commit -m "Qué cambió"
+git push
 ```
 
-## Lo que el equipo debe decidir
+3. En uno o dos minutos GitHub Pages publica el cambio en el mismo enlace.
 
-1. **Dominio.** Si se compra uno (es un gasto) y cuál. Mientras tanto, el subdominio gratis.
-2. **Dónde se publica.** Cloudflare Pages o GitHub Pages, y con qué cuenta.
-3. **Precios** de Básica, Pro y Plus.
-4. **Qué trae cada edición.** El sitio dice lo que deriva hoy el POS: Básica sin módulos premium; Pro con
-   alguno de los premium (asistente de IA, nube, DIAN y facturación electrónica); Plus con todos y más de una
-   caja. Confirmarlo con Hander, Isa y Jhoel.
-5. **Número de WhatsApp** de HG para ventas.
-6. **Videos:** subirlos a YouTube (o donde se decida) y pasar los enlaces. Revisar antes el pendiente IA-11
-   del POS, que no sale en los videos.
-7. **Revisión legal de la política de datos** por alguien que sepa de protección de datos en Colombia,
-   completar lo que guardan el Gestor y el POS, y decidir cómo acepta el cliente.
+El paso a paso, con cómo cambiar cada marcador, está en
+[`docs/ai-memory/Guias/GUIA-PUBLICAR.md`](docs/ai-memory/Guias/GUIA-PUBLICAR.md).
 
-## Reglas de contenido
+## Lo que falta
+
+Cada punto tiene su código en [`docs/ai-memory/PENDIENTES.md`](docs/ai-memory/PENDIENTES.md).
+
+| Qué | Código |
+|---|---|
+| Número de WhatsApp de ventas | WEB-03 |
+| Precios de Básica, Pro y Plus | WEB-04 |
+| Confirmar qué trae cada edición | WEB-05 |
+| Subir los videos y poner sus enlaces | WEB-06 |
+| Revisión legal de la política de datos y completar sus datos | WEB-07 |
+| Decidir si se compra un dominio propio | WEB-08 |
+
+## Reglas que no se rompen
 
 - Nada que no exista hoy en el POS. La DIAN **no** está conectada: se dice "lista para conectar con tu
   proveedor". Bre-B no se menciona.
 - Ningún instalador para descargar.
-- Ningún dato personal, IP, correo ni teléfono real en el código.
+- Ningún dato personal, IP, correo ni teléfono real. El repositorio es público.
 - Trato de "tú", como en los videos.
-- Sin estilos ni scripts en línea, para que la CSP de `_headers` siga funcionando.
+- Sin estilos ni scripts en línea.
+- El sitio nunca va en el servidor del Panel.
+
+Antes de trabajar en el sitio, persona o asistente de IA, leer
+[`docs/ai-memory/INDICE.md`](docs/ai-memory/INDICE.md).

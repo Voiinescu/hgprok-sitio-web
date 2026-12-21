@@ -1,0 +1,107 @@
+# Decisiones
+
+Cada decision con su fecha y su porque. Lo que no esta aqui sigue siendo propuesta.
+
+## Como leer los estados
+
+| Estado | Que quiere decir |
+|---|---|
+| regla del equipo | Viene de una regla general de HGprok, no solo del sitio. |
+| decision | Firme. Cambiarla pide una entrada nueva con fecha y porque. |
+| propuesta | Todavia no esta acordada. |
+| reemplazada | Ya no vale; una entrada mas nueva dice por que. |
+
+## Indice
+
+| Fecha | Decision | Estado |
+|---|---|---|
+| 2026-12-20 | [[#Costo cero y subdominio gratis primero]] | regla del equipo |
+| 2026-12-20 | [[#El sitio nunca va en el servidor del Panel]] | regla del equipo |
+| 2026-12-20 | [[#Nada que no exista hoy]] | regla del equipo |
+| 2026-12-20 | [[#HTML y CSS planos, sin JavaScript]] | decision |
+| 2026-12-20 | [[#Sin cookies y analitica solo con Cloudflare Web Analytics]] | decision |
+| 2026-12-20 | [[#Videos con enlaces, no incrustados]] | decision |
+| 2026-12-20 | [[#Trato de tu y tildes en el sitio]] | decision |
+| 2026-12-20 | [[#Los datos salen de las bovedas y el codigo del POS]] | decision |
+| 2026-12-20 | [[#GitHub Pages en un repositorio publico]] | decision |
+| 2026-12-20 | [[#Rutas de la 404 con la carpeta del repositorio]] | decision |
+| 2026-12-20 | [[#Correo privado de GitHub en los commits]] | decision |
+| 2026-12-20 | [[#La boveda va en docs/ai-memory]] | decision |
+
+## Costo cero y subdominio gratis primero
+
+**2026-12-20 (regla del equipo).** HGprok no tiene presupuesto; el unico gasto aprobado es el servidor del
+Panel. Un dominio propio es un gasto que decide el equipo (WEB-08). Por eso el sitio arranca en un subdominio
+gratis con HTTPS (`voiinescu.github.io`).
+
+## El sitio nunca va en el servidor del Panel
+
+**2026-12-20 (regla del equipo).** El servidor del Panel solo se ve por la red privada del equipo y no debe
+exponer nada a internet. El sitio vive en un hosting estatico aparte.
+
+## Nada que no exista hoy
+
+**2026-12-20 (regla del equipo).** El sitio no promete lo que el POS no hace:
+
+- La DIAN **no** esta conectada: el POS arma la factura electronica y queda "lista para conectar con tu
+  proveedor". La conexion depende de elegir el proveedor tecnologico.
+- Bre-B no se menciona: su plantilla no esta verificada (los videos tampoco lo muestran).
+- No hay instalador para descargar: la instalacion y la licencia se hacen con el equipo, por WhatsApp.
+- Ningun dato personal, IP, correo ni telefono real.
+
+## HTML y CSS planos, sin JavaScript
+
+**2026-12-20 (decision).** Se considero Astro y se descarto: el sitio son dos paginas y no necesita
+componentes ni compilacion. Sin JavaScript y sin fuentes externas el sitio pesa unos 60 KB, carga rapido con
+datos moviles, cualquiera lo edita con un editor de texto y no hay dependencias que actualizar. Las preguntas
+frecuentes usan `<details>`, que no necesita JavaScript. Sin estilos ni scripts en linea, para que funcione
+una CSP estricta (ver `_headers`).
+
+## Sin cookies y analitica solo con Cloudflare Web Analytics
+
+**2026-12-20 (decision).** Cloudflare Web Analytics cuenta visitas sin cookies y sin seguir a la persona entre
+sitios, asi que no hace falta aviso de cookies. Queda como comentario en el `<head>` hasta tener la cuenta
+(WEB-09). No se usa Google Analytics ni pixeles de redes.
+
+## Videos con enlaces, no incrustados
+
+**2026-12-20 (decision).** Los videos van como tarjetas con enlace a YouTube, no como `<iframe>`. Un video
+incrustado carga cookies y scripts de terceros apenas abre la pagina, y rompe la regla de arriba.
+
+## Trato de tu y tildes en el sitio
+
+**2026-12-20 (decision).** El sitio trata al cliente de "tu", como los videos para redes (decision de Hander
+del 2026-12-19). La app del POS sigue en "usted". El sitio lleva tildes; esta boveda no, igual que las otras.
+
+## Los datos salen de las bovedas y el codigo del POS
+
+**2026-12-20 (decision).** Los 40 nombres de negocio se copian tal cual de `CatalogoPerfilesNegocio`, las
+ediciones de la regla LIC-11 y los modulos de lo que la boveda del POS marca como hecho. Cada fuente esta en
+[[FUENTES]]. Si el POS cambia, se cambia el sitio, no al reves.
+
+## GitHub Pages en un repositorio publico
+
+**2026-12-20 (decision, Maikol).** Repositorio `Voiinescu/hgprok-sitio-web`, publico, con GitHub Pages desde
+`main` y la raiz. Es gratis, el equipo ya usa GitHub y no pide otra cuenta. Cloudflare Pages queda como
+alternativa: el archivo `_headers` solo aplica alli (GitHub Pages no deja poner cabeceras propias).
+
+Consecuencia: todo el repositorio es publico, incluida esta boveda, y GitHub Pages la sirve como archivos
+sueltos. Por eso aqui no va nada privado.
+
+## Rutas de la 404 con la carpeta del repositorio
+
+**2026-12-20 (decision).** En GitHub Pages el sitio vive en `/hgprok-sitio-web/`, y la 404 se muestra en
+cualquier direccion, asi que sus rutas llevan esa carpeta (`/hgprok-sitio-web/css/sitio.css`). Las demas
+paginas usan rutas relativas y no dependen de la carpeta. **Si se pasa a un dominio propio, la 404 vuelve a
+`/css/...` y `/img/...`** (ver [[Guias/GUIA-PUBLICAR#Dominio propio]]).
+
+## Correo privado de GitHub en los commits
+
+**2026-12-20 (decision).** Antes de subir el primer commit se cambio el autor al correo privado de GitHub
+(`...@users.noreply.github.com`). En un repositorio publico el correo de cada commit lo ve cualquiera.
+Quien se sume debe hacer lo mismo ([[EQUIPO]]).
+
+## La boveda va en docs/ai-memory
+
+**2026-12-20 (decision).** Igual que el POS y el Panel: `docs/ai-memory/` con indice, estado, pendientes,
+decisiones, guias y bitacora, y un `CLAUDE.md` en la raiz para los asistentes de IA.

@@ -1,0 +1,24 @@
+# Bitacora
+
+Un archivo por tanda de trabajo: `AAAA-MM-DD-tema.md`. Es historia: no se reescribe, solo se agregan tandas
+nuevas. Lo que hay hoy esta en [[ACTUAL]]; lo decidido, en [[DECISIONES]].
+
+Plantilla:
+
+```
+# AAAA-MM-DD Tema
+
+Quien: nombre. Pendiente: WEB-xx.
+
+## Que se hizo
+## Que se comprobo
+## Que queda
+```
+
+## Diciembre de 2026
+
+| Fecha | Tanda | Quien | En una linea |
+|---|---|---|---|
+| 2026-12-20 | [[2026-12-20-primera-version]] | Maikol (con Claude) | Sitio en HTML y CSS planos con todas las secciones y la politica de datos (WEB-01). |
+| 2026-12-20 | [[2026-12-20-publicacion-github-pages]] | Maikol (con Claude) | Repositorio publico, GitHub Pages, rutas de la 404 y revision en linea (WEB-02). |
+| 2026-12-20 | [[2026-12-20-readme-y-boveda]] | Maikol (con Claude) | README con el enlace publicado y esta boveda. |
