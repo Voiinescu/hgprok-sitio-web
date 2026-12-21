@@ -12,8 +12,8 @@ fuentes ni librerías externas y sin cookies. Primera versión del 2026-12-20.
 | `img/emblema-hg.png` | Emblema de HG, copiado del POS |
 | `_headers` | Cabeceras de seguridad para Cloudflare Pages (GitHub Pages lo ignora) |
 
-Para verlo en tu equipo basta con abrir `index.html` en el navegador. La página 404 usa rutas desde la raíz
-(`/css/...`), así que solo se ve bien publicada.
+Para verlo en tu equipo basta con abrir `index.html` en el navegador. La página 404 solo se ve bien publicada
+(ver GitHub Pages abajo).
 
 ## Cómo publicarlo gratis
 
@@ -38,9 +38,10 @@ de Cloudflare).
 4. Analítica: crear el sitio en Cloudflare Web Analytics y quitar el comentario del `<script>` en el
    `<head>` de las dos páginas, con el `<token>` que da Cloudflare.
 
-Ojo: en GitHub Pages bajo `/<repositorio>/`, el `404.html` no encuentra sus estilos porque usa rutas desde la
-raíz. Se arregla con dominio propio o cambiando `/css/` y `/img/` por `/<repositorio>/css/` y
-`/<repositorio>/img/` en ese archivo.
+Hoy está publicado en `https://voiinescu.github.io/hgprok-sitio-web/`. Por eso `404.html` usa rutas con
+`/hgprok-sitio-web/` delante: GitHub Pages la sirve en cualquier profundidad y con rutas relativas no encontraría
+sus estilos. Si el sitio pasa a Cloudflare Pages o a un dominio propio (en la raíz), quitar `/hgprok-sitio-web`
+de las tres rutas de ese archivo.
 
 ### Con dominio propio
 
