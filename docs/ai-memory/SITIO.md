@@ -29,7 +29,7 @@ escribirnos por WhatsApp. No vende en linea, no tiene formularios que envien dat
 | `#precios` | Precios | Cinco barras (1, 3, 6, 9 y 12 meses) que son el selector; vitalicio; lo que se agrega aparte | Maikol, 2026-12-22, sin aprobar; ver [[DECISIONES#Un solo programa y cinco plazos en Precios]] |
 | `#videos` | Videos | Cuatro carteles con duracion real; enlaces `VIDEO_1` a `VIDEO_4` | Bitacora de videos del POS (2026-12-19) |
 | `#nosotros` | Nosotros | Cinco carnes y un letrero de carretera con los municipios con soporte | Maikol, 2026-12-22 |
-| `#preguntas` | Preguntas | Diez preguntas con `<details>` | Varias; ver [[FUENTES]] |
+| `#preguntas` | Preguntas | Diez preguntas con `<details>`; la del computador lleva la tabla de requisitos (`#requisitos`) | Varias; ver [[FUENTES]] |
 | `#contacto` | Contacto | Boton de WhatsApp con el negocio elegido | - |
 
 El pie es el mismo en las cinco paginas: copyright, enlaces, redes, aviso contra la suplantacion y enlace a la SIC. Si

@@ -374,6 +374,10 @@ html:not(.js) .grupo + .grupo { margin-top: 26px; }
 .lista details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .lista p { padding: 0 34px 20px 0; line-height: 1.55; max-width: 66ch; }
 
+.requisitos { width: 100%; max-width: 640px; margin: 2px 0 18px; border-collapse: collapse; line-height: 1.35; }
+.requisitos th, .requisitos td { padding: 11px 14px 11px 0; text-align: left; vertical-align: top; } .requisitos tbody tr { border-top: 1px solid rgb(17 19 21 / .2); }
+.requisitos tbody th { width: 27%; } @media (max-width: 480px) { .requisitos { font-size: 15.500px; } .requisitos th, .requisitos td { padding-right: 10px; } }
+
 /* ---------- Política de datos ---------- */
 .barra-doc { background: #FFBE1A; }
 .documento { background: #fff; padding: 48px var(--m) 72px; }

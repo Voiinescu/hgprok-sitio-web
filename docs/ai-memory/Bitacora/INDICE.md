@@ -28,3 +28,4 @@ Quien: nombre. Pendiente: WEB-xx.
 | 2026-12-20 | [[2026-12-20-propuesta-4-la-tirilla]] | Maikol (con Claude) | Rediseno "La Tirilla" en `propuestas/4-la-tirilla/`: un dia del negocio en una tirilla, perfiles, bitacora con SHA-256 y teclado de funcion (WEB-13). |
 | 2026-12-22 | [[2026-12-22-propuesta-5-atiende]] | Maikol (con Claude) | "Atiende" en `propuestas/5-atiende/`: atiendes tres clientes y cierras caja; los 40 en una estanteria ilustrada. La elegida (WEB-13). |
 | 2026-12-22 | [[2026-12-22-atiende-sitio-principal]] | Maikol (con Claude) | "Atiende" pasa a la raiz y se quitan las demas. Precios por plazo, municipios con soporte, pie nuevo, manual, terminos y colabora (WEB-13, WEB-04). |
+| 2026-12-22 | [[2026-12-22-requisitos-del-computador]] | Maikol (con Claude) | Requisitos minimos y recomendados en las preguntas, sacados del instalador y de medir el POS (WEB-18). |

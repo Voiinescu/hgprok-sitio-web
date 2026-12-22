@@ -32,6 +32,7 @@ Rutas relativas a cada repositorio. El POS es privado: quien no tenga acceso le 
 | Atajos F2, F4, F6 y F8 | `src/HGprok.Laboratorio/Vistas/Modulos/VistaPuntoDeVenta.axaml` | Buscar, cantidad, pesar y cobrar |
 | Licencia, vencimiento y responsabilidad en los terminos | `herramientas/Instalador/Contrato.txt` | Al vencer queda en solo consulta |
 | Funciona en Windows | `ACTUAL.md` (DAT-14) | Instalador de Windows con Inno Setup |
+| Requisitos del computador (preguntas) | `herramientas/Instalador/HGprok.iss` (64 bits, desde 10.0.17763), `VentanaPrincipal.axaml` (minimo 1024x700), pantallas probadas en `DECISIONES.md`, soporte de Avalonia y .NET 10, y medicion propia del 2026-12-22 | La memoria (4 y 8 GB) y el disco (3 y 10 GB) son estimaciones con margen, no pruebas en un equipo modesto (WEB-18). Medidas en [[Bitacora/2026-12-22-requisitos-del-computador]] |
 | Los cuatro videos, sus titulos y duraciones | `Bitacora/2026-12-19-videos-promocionales.md` (MKT-01) | 93 s, 95 s, 98 s y 53 s; trato de "tu"; Bre-B fuera |
 | Color de acento `#3a6ea5` y emblema | `src/HGprok.Laboratorio/Temas/Tokens/Colores.axaml` e `Imagenes/emblema.png` | - |
 
@@ -54,5 +55,4 @@ Nada todavia. Falta lo que guarda el Gestor para la politica de datos (WEB-07) y
 | Bre-B y pagos con QR | Plantilla sin verificar (bitacora de videos del POS) |
 | Datafono | Sin probar a mano |
 | Que la DIAN ya transmite | No hay proveedor (DIAN-01) |
-| Requisitos exactos del computador | No estan medidos; la pregunta frecuente invita a escribir |
 | Antifraude por cajero | Existe (ANT-01) pero sin probar a mano; se habla de "cuida tu plata" en general |

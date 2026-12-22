@@ -26,3 +26,4 @@ Codigos `WEB-xx`. Actualizado el 2026-12-22.
 | WEB-15 | Redes sociales en el pie | Equipo | **Abierto** 2026-12-22 | Decir que cuentas existen y poner su `href` en las cinco paginas; borrar los iconos que no se usen | Cuentas del equipo |
 | WEB-16 | Condiciones para colaborar | Equipo | **Abierto** 2026-12-22 | Definir si es pago, comision o voluntario y cambiar el marcador de `colabora.html` | Decision del equipo |
 | WEB-17 | Revisar el manual | Hander | **Abierto** 2026-12-22 | Leer `manual.html` contra el POS; sale de las fichas del asistente, no de probar cada pantalla | Hander |
+| WEB-18 | Confirmar los requisitos del computador | Hander y Maikol | **Abierto** 2026-12-22 | Probar HGprok en un equipo de 4 GB sin SSD, con muchos productos, impresora y asistente; ajustar la tabla de "En que computador funciona" y quitar la nota "de referencia" | Un computador modesto |
