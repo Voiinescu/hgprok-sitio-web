@@ -13,54 +13,57 @@ Funciona en el celular y en el computador. Se puede compartir tal cual con el eq
 | Página | Enlace |
 |---|---|
 | Inicio | https://voiinescu.github.io/hgprok-sitio-web/ |
-| Política de datos | https://voiinescu.github.io/hgprok-sitio-web/politica-de-datos.html |
-| Propuestas de diseño | https://voiinescu.github.io/hgprok-sitio-web/propuestas/ |
+| Manual de usuario | https://voiinescu.github.io/hgprok-sitio-web/manual.html |
+| Colabora con nosotros | https://voiinescu.github.io/hgprok-sitio-web/colabora.html |
+| Términos de uso | https://voiinescu.github.io/hgprok-sitio-web/terminos.html |
+| Política de privacidad | https://voiinescu.github.io/hgprok-sitio-web/politica-de-datos.html |
 | Repositorio | https://github.com/Voiinescu/hgprok-sitio-web |
 
 Para verlo sin internet, en tu propio equipo, basta con abrir `index.html` con el navegador.
 
-> Hoy es una **versión preliminar**: los precios, el número de WhatsApp y los enlaces de los videos son
-> marcadores, y la política de datos espera la revisión legal. Ver [lo que falta](#lo-que-falta).
-
-**Rediseño en revisión:** en `/propuestas/` están las propuestas de diseño para el nuevo sitio, cada una
-completa y con un aviso amarillo arriba. Ábrelas en el celular y en el computador y cuéntanos cuál te gusta.
-La página principal no cambia hasta que el equipo elija.
+> Hoy es una **versión preliminar**: los precios son una propuesta que el equipo todavía no aprueba, el
+> número de WhatsApp, las redes y los enlaces de los videos son marcadores, y los textos legales esperan revisión. Ver [lo que falta](#lo-que-falta).
 
 ## Qué tiene
 
 La página de inicio va de arriba abajo así:
 
-1. **Portada:** "Un POS para cada negocio" y el botón de WhatsApp.
-2. **Los 40 negocios** en sus siete familias, con los mismos nombres que muestra el POS.
-3. **Lo que nos hace diferentes:** se adapta al negocio, funciona sin internet, cuida la plata, impuestos de
-   Colombia, asistente, factura con QR, pantallas de apoyo y mensajes claros.
-4. **Módulos** por grupo: vender, cobrar, inventario, clientes, restaurantes, servicios, hospedaje,
-   mayoristas, números y administrar.
-5. **Ediciones** Básica, Pro y Plus.
+1. **El mostrador:** eliges un negocio y atiendes a tres clientes. Escaneas, cobras, das vueltas y cierras caja.
+2. **Los 40 negocios** en una estantería. Cada uno muestra lo que HGprok le enciende.
+3. **Módulos** en diez grupos.
+4. **Razones:** la bitácora y el asistente, para tocarlos.
+5. **Precios:** un solo programa, cinco plazos, un plan vitalicio y lo que se agrega aparte.
 6. **Videos:** los cuatro videos verticales hechos para redes.
-7. **Preguntas frecuentes.**
-8. **Contacto** por WhatsApp.
+7. **Nosotros:** los cinco del equipo y los municipios con soporte.
+8. **Preguntas frecuentes** y **contacto** por WhatsApp.
 
-Aparte está la **política de datos**, basada en el borrador del piloto.
+Aparte están el **manual de usuario**, **colabora**, los **términos de uso** y la **política de privacidad**.
 
 ## Cómo está hecho
 
-- HTML y CSS planos. Sin JavaScript, sin backend, sin fuentes ni librerías externas y sin cookies.
-- Pesa unos 60 KB en total y carga rápido incluso con datos móviles.
+- HTML, CSS y JavaScript propio. Sin backend, sin librerías, sin nada de otros sitios y sin cookies.
+- Pesa unos 300 KB sin comprimir. Sin JavaScript se leen todos los textos, los negocios y los módulos.
 - Pensado primero para el celular y con buen contraste.
 - Se publica gratis con GitHub Pages, desde la rama `main` y la raíz del repositorio.
 
 | Archivo | Qué es |
 |---|---|
 | `index.html` | Página de inicio |
+| `manual.html` | Manual de usuario, módulo por módulo |
+| `colabora.html` | Maneras de colaborar |
+| `terminos.html` | Términos de uso |
 | `politica-de-datos.html` | Política de tratamiento de datos |
 | `404.html` | Página para direcciones que no existen |
 | `css/sitio.css` | Todos los estilos |
+| `js/atiende.js`, `js/personas.js` | El mostrador, la estantería y las demás partes que se tocan; los tres personajes |
+| `js/manual.js` | El buscador del manual |
+| `img/dibujos.svg` | Todos los dibujos |
 | `img/emblema-hg.png` | Emblema de HG |
+| `fuentes/` | Bricolage Grotesque y su licencia abierta |
 | `_headers` | Cabeceras de seguridad, solo si algún día se pasa a Cloudflare Pages |
 | `.nojekyll` | Le dice a GitHub Pages que sirva los archivos tal cual |
 | `docs/ai-memory/` | Bóveda del proyecto: estado, pendientes, decisiones, guías y bitácora |
-| `propuestas/` | Propuestas de rediseño, una carpeta por propuesta, sin aparecer en buscadores |
+| `herramientas/generar-manual.py` | Arma el manual desde las fichas del asistente del POS |
 | `herramientas/generar-perfiles.py` | Arma la lista de los 40 negocios desde el catálogo del POS |
 
 ## Cómo cambiar algo
@@ -86,11 +89,13 @@ Cada punto tiene su código en [`docs/ai-memory/PENDIENTES.md`](docs/ai-memory/P
 | Qué | Código |
 |---|---|
 | Número de WhatsApp de ventas | WEB-03 |
-| Precios de Básica, Pro y Plus | WEB-04 |
-| Confirmar qué trae cada edición | WEB-05 |
+| Aprobar los precios, decir si llevan IVA y poner los que faltan | WEB-04 |
+| Confirmar qué trae el plan y qué se agrega aparte | WEB-05 |
 | Subir los videos y poner sus enlaces | WEB-06 |
-| Revisión legal de la política de datos y completar sus datos | WEB-07 |
+| Revisión legal de la política y los términos, y completar sus datos | WEB-07 |
 | Decidir si se compra un dominio propio | WEB-08 |
+| Enlaces de las redes sociales | WEB-15 |
+| Condiciones para colaborar | WEB-16 |
 
 ## Reglas que no se rompen
 

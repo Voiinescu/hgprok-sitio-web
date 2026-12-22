@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de usuario · HGprok</title>
+  <meta name="description" content="Cómo se usa HGprok, módulo por módulo, con pasos cortos.">
+  <meta name="theme-color" content="#FFBE1A">
+  <link rel="icon" type="image/png" href="img/emblema-hg.png">
+  <link rel="preload" href="fuentes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/sitio.css">
+  <script defer src="js/manual.js"></script>
+  <!--
+    Analítica: igual que en index.html (Cloudflare Web Analytics, sin cookies).
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "<token>"}'></script>
+  -->
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra barra-doc">
+    <a class="marca" href="index.html"><img src="img/emblema-hg.png" alt="" width="36" height="36"><span>HGprok</span></a>
+    <a class="boton oscuro chico" href="index.html">Volver al inicio</a>
+  </header>
+
+  <main id="contenido" class="documento ancho">
+    <div class="contenedor">
+      <h1>Manual de usuario</h1>
+      <p class="entrada">Pasos cortos para cada módulo. Los que no ves en tu pantalla son de otro tipo de negocio o se agregan aparte.</p>
+
+      <section class="primer-dia" aria-labelledby="c-primer">
+        <h2 id="c-primer">Tu primer día</h2>
+        <ol>
+          <li><b>Abre la caja</b> En Caja, con la base en efectivo.</li>
+          <li><b>Crea tus productos</b> En Inventario. Si vendes a crédito, crea también tus clientes.</li>
+          <li><b>Vende</b> En Punto de venta: escanea o busca el producto y pulsa Cobrar.</li>
+          <li><b>Cierra la caja</b> Al final del día, contando el efectivo.</li>
+        </ol>
+        <p class="teclas"><span><kbd>F2</kbd> buscar</span> <span><kbd>F4</kbd> cantidad</span> <span><kbd>F6</kbd> pesar</span> <span><kbd>F8</kbd> cobrar</span></p>
+      </section>
+
+      <div class="manual">
+        <div class="manual-lado">
+          <label class="buscar solo-js"><span>Busca un módulo</span><input id="buscar" type="search" placeholder="fiado, mesas, impresora" autocomplete="off" spellcheck="false"></label>
+          <nav aria-label="Capítulos">
+            <a href="#vender">Vender</a><a href="#caja">Caja y cobros</a><a href="#inventario">Inventario y compras</a><a href="#clientes">Clientes</a><a href="#restaurantes">Restaurantes</a><a href="#servicios">Servicios</a><a href="#hospedaje">Hospedaje y parqueadero</a><a href="#mayoristas">Mayoristas</a><a href="#numeros">Números</a><a href="#administrar">Administrar</a>
+          </nav>
+        </div>
+        <div class="manual-cuerpo">
+          <p class="hallados" id="hallados" aria-live="polite"></p>
+<!-- modulos -->
+      <section class="capitulo" id="vender" aria-labelledby="c-vender">
+        <h2 id="c-vender">Vender</h2>
+        <details class="ficha" data-busca="punto de venta pos cobrar facturar">
+          <summary><b>Punto de venta</b> <span>Es donde se cobra: carga productos, aplica descuentos y recibe el pago.</span></summary>
+          <ol><li>Escanea el código o busca el producto con F2.</li><li>Cambia la cantidad con F4 si hace falta.</li><li>Pulsa Cobrar (F8), elige el medio de pago y confirma.</li><li>Si el cliente se demora, pulsa Pausar y sigue con el siguiente.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Abre la caja antes de vender para que todo cuadre al cierre.</p><p>Usa el lector de código de barras: es más rápido y evita errores de precio.</p><p>Elige el cliente cuando sea fiado o acumule puntos.</p></div>
+        </details>
+        <details class="ficha" data-busca="cotizacion presupuesto">
+          <summary><b>Cotizaciones</b> <span>Prepara precios para un cliente sin descontar inventario; si la acepta, se vuelve venta.</span></summary>
+          <ol><li>Pulsa Nueva cotización.</li><li>Elige el cliente y los productos.</li><li>Guarda y envíala.</li><li>Si la aceptan, conviértela en venta.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pon fecha de vencimiento para no sostener precios viejos.</p><p>Llama al cliente a los dos o tres días.</p></div>
+        </details>
+        <details class="ficha" data-busca="apartado separado separar">
+          <summary><b>Apartados</b> <span>Guarda un producto para un cliente mientras lo va pagando por abonos.</span></summary>
+          <ol><li>Pulsa Nuevo apartado.</li><li>Elige el cliente y los productos.</li><li>Registra el primer abono.</li><li>Cuando termine de pagar, entrégalo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pide un primer abono que valga la pena.</p><p>Pon un plazo y avisa antes de que se venza.</p></div>
+        </details>
+        <details class="ficha" data-busca="lista de precios listas de precios mayorista precio especial">
+          <summary><b>Listas de precios</b> <span>Te permite tener precios distintos, por ejemplo al por mayor o para clientes especiales.</span></summary>
+          <ol><li>Crea la lista y pon los precios.</li><li>Asígnala al cliente.</li><li>Al elegir ese cliente en la venta, salen sus precios.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa que ningún precio quede por debajo del costo.</p></div>
+        </details>
+        <details class="ficha" data-busca="combo promocion oferta">
+          <summary><b>Combos y promociones</b> <span>Arma combos y promociones que se aplican solos al vender.</span></summary>
+          <ol><li>Crea la promoción con sus productos y el descuento.</li><li>Pon fechas de inicio y fin.</li><li>Al vender, el descuento sale solo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Haz combos con lo que se vende junto.</p><p>Usa promociones para mover lo que está quieto o por vencer.</p></div>
+        </details>
+        <details class="ficha" data-busca="domicilio domiciliario envio a domicilio">
+          <summary><b>Domicilios</b> <span>Lleva los pedidos que salen a domicilio: dirección, domiciliario y entrega.</span></summary>
+          <ol><li>Pulsa Nuevo domicilio.</li><li>Escribe dirección, teléfono y productos.</li><li>Asigna el domiciliario y marca cuando salga.</li><li>Márcalo entregado al volver con el pago.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Confirma la dirección y el teléfono antes de despachar.</p><p>Cuadra con el domiciliario al final del turno.</p></div>
+        </details>
+        <details class="ficha" data-busca="despacho remision">
+          <summary><b>Despachos</b> <span>Lleva la mercancía vendida que sale después: qué se entregó y qué falta.</span></summary>
+          <ol><li>Elige la venta.</li><li>Marca lo que se despacha.</li><li>Imprime la remisión.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Despacha contra remisión firmada.</p></div>
+        </details>
+        <details class="ficha" data-busca="comision vendedor">
+          <summary><b>Comisiones</b> <span>Calcula cuánto gana cada vendedor por lo que vende.</span></summary>
+          <ol><li>Configura el porcentaje por vendedor o categoría.</li><li>En la venta elige el vendedor.</li><li>Revisa las comisiones del período.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Liquida las comisiones en fechas fijas.</p></div>
+        </details>
+        <details class="ficha" data-busca="empeno prenda">
+          <summary><b>Empeños</b> <span>Registra los empeños: prenda, préstamo, intereses y vencimiento.</span></summary>
+          <ol><li>Registra la prenda y el valor prestado.</li><li>Cobra los intereses cuando vengan.</li><li>Al pagar, entrega la prenda.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa cada semana los empeños por vencer.</p></div>
+        </details>
+        <details class="ficha" data-busca="compraventa usado">
+          <summary><b>Compraventa de usados</b> <span>Compra artículos usados a personas y los pone a la venta.</span></summary>
+          <ol><li>Registra a quién le compras y el artículo.</li><li>Paga y guarda el comprobante.</li><li>El artículo queda en inventario.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pide siempre el documento de quien vende.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="caja" aria-labelledby="c-caja">
+        <h2 id="c-caja">Caja y cobros</h2>
+        <details class="ficha" data-busca="caja arqueo cierre de caja turno">
+          <summary><b>Caja</b> <span>Lleva el efectivo del turno: base, ventas, entradas, salidas y el cierre.</span></summary>
+          <ol><li>Al empezar pulsa Abrir caja y escribe la base.</li><li>Registra los gastos con Salida de efectivo.</li><li>Al terminar pulsa Cerrar caja y arquear.</li><li>Cuenta el efectivo y escribe lo que hay.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Cuenta la base delante del cajero al abrir.</p><p>Anota cada salida con su motivo, así el cierre cuadra.</p><p>Si sobra o falta plata, revísalo el mismo día.</p></div>
+        </details>
+        <details class="ficha" data-busca="cartera credito fiado fiar abono deuda">
+          <summary><b>Cartera y créditos</b> <span>Lleva lo que te deben tus clientes por ventas a crédito y los abonos que hacen.</span></summary>
+          <ol><li>Vende eligiendo al cliente y cobra A crédito.</li><li>Cuando el cliente pague, entra a Cartera y registra el abono.</li><li>Revisa quién debe y desde cuándo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pon un cupo a cada cliente y no lo pases.</p><p>Cobra las deudas de más de 30 días primero.</p><p>Pregúntale al asistente: ¿quién me debe?</p></div>
+        </details>
+        <details class="ficha" data-busca="bono vale tarjeta de regalo">
+          <summary><b>Bonos y vales</b> <span>Vende bonos y vales de regalo que luego se usan como medio de pago.</span></summary>
+          <ol><li>Vende el bono con su valor.</li><li>Entrega el código al cliente.</li><li>Al pagar, elige Bono y escribe el código.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pon fecha de vencimiento a los bonos.</p></div>
+        </details>
+        <details class="ficha" data-busca="recaudo recarga pago de servicios">
+          <summary><b>Recaudos</b> <span>Recibe pagos a nombre de terceros.</span></summary>
+          <ol><li>Elige el convenio.</li><li>Escribe la referencia y el valor.</li><li>Cobra y entrega el comprobante.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Cuadra los recaudos aparte de tus ventas al cierre.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="inventario" aria-labelledby="c-inventario">
+        <h2 id="c-inventario">Inventario y compras</h2>
+        <details class="ficha" data-busca="inventario producto existencia stock bodega">
+          <summary><b>Inventario</b> <span>Guarda tus productos con precio, costo y existencia; la existencia baja sola con cada venta.</span></summary>
+          <ol><li>Pulsa Nuevo producto.</li><li>Escribe nombre, código, precio, costo y existencia.</li><li>Pon la existencia mínima para que te avise antes de agotarse.</li><li>Guarda.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Registra siempre el costo: sin él no se sabe cuánto te deja cada producto.</p><p>Haz un conteo físico cada mes y corrige las diferencias.</p><p>Usa la existencia mínima en lo que más se vende.</p></div>
+        </details>
+        <details class="ficha" data-busca="compra pedido sugerido compra sugerida surtir">
+          <summary><b>Compras</b> <span>Registra la mercancía que llega y te sugiere qué pedir según lo que se vende.</span></summary>
+          <ol><li>Elige el proveedor.</li><li>Agrega los productos con cantidad y costo.</li><li>Guarda: la existencia sube sola.</li><li>Para pedir, mira la compra sugerida.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Registra la compra el mismo día que llega la mercancía.</p><p>Revisa la compra sugerida antes de llamar al proveedor.</p><p>Actualiza el costo si subió.</p></div>
+        </details>
+        <details class="ficha" data-busca="proveedor">
+          <summary><b>Proveedores</b> <span>Guarda a quienes te venden mercancía y lo que les debes.</span></summary>
+          <ol><li>Pulsa Nuevo proveedor y escribe sus datos.</li><li>Registra las compras a su nombre.</li><li>Cuando les pagues, pulsa Registrar pago.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Paga a tiempo para conseguir mejores precios.</p><p>Compara precios entre proveedores del mismo producto.</p></div>
+        </details>
+        <details class="ficha" data-busca="toma fisica conteo inventario fisico contar">
+          <summary><b>Toma física</b> <span>Te ayuda a contar la mercancía y corregir la existencia del sistema.</span></summary>
+          <ol><li>Inicia una toma física.</li><li>Cuenta y escribe lo que hay de cada producto.</li><li>Revisa las diferencias.</li><li>Cierra la toma para ajustar.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Cuenta cuando el negocio esté cerrado o con poco movimiento.</p><p>Empieza por lo más caro y lo que más se vende.</p></div>
+        </details>
+        <details class="ficha" data-busca="baja merma perdida dano">
+          <summary><b>Bajas de inventario</b> <span>Saca del inventario lo que se dañó, venció o se perdió, con su motivo.</span></summary>
+          <ol><li>Elige el producto.</li><li>Escribe la cantidad y el motivo.</li><li>Confirma: la existencia baja y queda anotado.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Registra las bajas el mismo día.</p><p>Si se repiten en un producto, revisa cómo se guarda.</p></div>
+        </details>
+        <details class="ficha" data-busca="lote vencimiento vencido">
+          <summary><b>Lotes y vencimientos</b> <span>Lleva los lotes y fechas de vencimiento; avisa lo que está por vencer.</span></summary>
+          <ol><li>Al comprar, escribe el lote y la fecha de vencimiento.</li><li>Al vender, sale primero lo que vence antes.</li><li>Revisa lo que vence pronto.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pon adelante en el estante lo que vence primero.</p><p>Haz promoción de lo que está por vencer.</p></div>
+        </details>
+        <details class="ficha" data-busca="variante talla color">
+          <summary><b>Variantes de producto</b> <span>Maneja un producto en varias tallas o colores, cada uno con su existencia.</span></summary>
+          <ol><li>Crea el producto.</li><li>Agrega las tallas y colores.</li><li>Al vender, elige la variante.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa qué tallas se agotan primero para pedir más de esas.</p></div>
+        </details>
+        <details class="ficha" data-busca="serie imei">
+          <summary><b>Series e IMEI</b> <span>Guarda el serial o IMEI de cada equipo que vendes.</span></summary>
+          <ol><li>Al comprar, escribe el serial de cada unidad.</li><li>Al vender, elige el serial.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa el serial contra la caja del equipo.</p></div>
+        </details>
+        <details class="ficha" data-busca="referencia aplicacion de repuesto">
+          <summary><b>Referencias y aplicaciones</b> <span>Busca repuestos por referencia y por el vehículo o equipo donde sirven.</span></summary>
+          <ol><li>Escribe la referencia o el modelo.</li><li>Elige el repuesto que aplica.</li><li>Agrégalo a la venta.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Carga las referencias equivalentes para no perder ventas.</p></div>
+        </details>
+        <details class="ficha" data-busca="produccion producir hornada">
+          <summary><b>Producción</b> <span>Registra lo que fabricas: gasta ingredientes y suma producto terminado.</span></summary>
+          <ol><li>Elige el producto a fabricar.</li><li>Escribe cuánto produjiste.</li><li>Confirma: bajan los ingredientes y sube el producto.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Produce según lo que se vende, no de más.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="clientes" aria-labelledby="c-clientes">
+        <h2 id="c-clientes">Clientes</h2>
+        <details class="ficha" data-busca="cliente">
+          <summary><b>Clientes</b> <span>Guarda a tus clientes con documento, teléfono y correo para fiar, facturar y fidelizar.</span></summary>
+          <ol><li>Pulsa Nuevo cliente.</li><li>Escribe documento y nombre; el teléfono y el correo ayudan mucho.</li><li>Guarda. En Punto de venta lo eliges con Cliente.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pide el teléfono: sirve para avisos y cobros.</p><p>No crees el mismo cliente dos veces; búscalo primero.</p></div>
+        </details>
+        <details class="ficha" data-busca="fidelizacion puntos programa de puntos">
+          <summary><b>Fidelización</b> <span>Da puntos a tus clientes por comprar; luego pagan con ellos.</span></summary>
+          <ol><li>Configura cuántos puntos da cada compra.</li><li>En la venta elige al cliente para que acumule.</li><li>Para redimir pulsa Pagar con puntos.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Cuéntales a los clientes cuántos puntos llevan: los hace volver.</p></div>
+        </details>
+        <details class="ficha" data-busca="membresia socio plan mensualidad">
+          <summary><b>Membresías y planes</b> <span>Vende planes y mensualidades y avisa cuándo vencen.</span></summary>
+          <ol><li>Elige el socio.</li><li>Vende el plan.</li><li>Renueva cuando venza.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Avisa a los socios antes de que se venza su plan.</p></div>
+        </details>
+        <details class="ficha" data-busca="garantia">
+          <summary><b>Garantías</b> <span>Registra las garantías que pide un cliente y su resultado.</span></summary>
+          <ol><li>Busca la venta.</li><li>Registra la garantía y la falla.</li><li>Cierra cuando se resuelva.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Anota la falla con detalle.</p></div>
+        </details>
+        <details class="ficha" data-busca="historial clinico historia clinica paciente mascota">
+          <summary><b>Historial clínico</b> <span>Guarda la historia de cada paciente: consultas, tratamientos y notas.</span></summary>
+          <ol><li>Busca o crea el paciente.</li><li>Registra la consulta.</li><li>Guarda.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Escribe la consulta el mismo día.</p></div>
+        </details>
+        <details class="ficha" data-busca="formula formula medica receta medica receta">
+          <summary><b>Fórmulas y recetas</b> <span>Registra las fórmulas médicas y despacha lo formulado.</span></summary>
+          <ol><li>Registra la fórmula del paciente.</li><li>Despacha los productos.</li><li>Guarda.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa la fecha de la fórmula antes de despachar.</p></div>
+        </details>
+        <details class="ficha" data-busca="consentimiento">
+          <summary><b>Consentimientos</b> <span>Guarda los consentimientos firmados por los clientes.</span></summary>
+          <ol><li>Elige el cliente.</li><li>Llena el consentimiento.</li><li>Guárdalo firmado.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Haz firmar antes de empezar el servicio.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="restaurantes" aria-labelledby="c-restaurantes">
+        <h2 id="c-restaurantes">Restaurantes</h2>
+        <details class="ficha" data-busca="mesa">
+          <summary><b>Mesas</b> <span>Lleva las cuentas abiertas de cada mesa hasta que piden la cuenta.</span></summary>
+          <ol><li>Elige una mesa libre.</li><li>Carga lo que piden; la comanda sale a cocina.</li><li>Cuando pidan la cuenta, pulsa Cobrar.</li><li>La mesa queda libre.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Carga el pedido apenas lo tomen.</p><p>Revisa las mesas abiertas antes de cerrar la caja.</p></div>
+        </details>
+        <details class="ficha" data-busca="comanda cocina">
+          <summary><b>Comandas de cocina</b> <span>Envía los pedidos a cocina y muestra cuáles están listos.</span></summary>
+          <ol><li>Carga el pedido en la mesa o en la venta.</li><li>La comanda llega a cocina.</li><li>Cocina la marca lista.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Escribe las notas del cliente en el pedido: sin cebolla, término de la carne.</p></div>
+        </details>
+        <details class="ficha" data-busca="receta escandallo ingrediente">
+          <summary><b>Recetas y escandallo</b> <span>Dice qué ingredientes lleva cada plato; al venderlo, descuenta los ingredientes.</span></summary>
+          <ol><li>Crea el plato.</li><li>Agrega los ingredientes con su cantidad.</li><li>Guarda: al venderlo se descuentan.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pon el costo de los ingredientes para saber cuánto te deja cada plato.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="servicios" aria-labelledby="c-servicios">
+        <h2 id="c-servicios">Servicios</h2>
+        <details class="ficha" data-busca="cita agenda">
+          <summary><b>Citas y agenda</b> <span>Organiza la agenda de citas por día y por persona que atiende.</span></summary>
+          <ol><li>Elige el día y la hora.</li><li>Escribe el cliente y el servicio.</li><li>Al atenderlo, cobra desde la cita.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Recuerda la cita al cliente el día anterior.</p></div>
+        </details>
+        <details class="ficha" data-busca="orden de servicio ordenes de servicio reparacion taller">
+          <summary><b>Órdenes de servicio</b> <span>Recibe equipos para reparar y sigue cada orden hasta la entrega.</span></summary>
+          <ol><li>Crea la orden con cliente, equipo y falla.</li><li>Cambia el estado a medida que avanza.</li><li>Al entregar, cobra.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Anota el estado del equipo al recibirlo.</p><p>Avisa al cliente cuando esté listo.</p></div>
+        </details>
+        <details class="ficha" data-busca="tintometria pintura mezcla">
+          <summary><b>Tintometría</b> <span>Guarda las fórmulas de color para repetir la misma mezcla.</span></summary>
+          <ol><li>Crea la fórmula con sus bases y cantidades.</li><li>Guárdala con el nombre del color.</li><li>Al vender, búscala.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Guarda la fórmula a nombre del cliente para repetirla.</p></div>
+        </details>
+        <details class="ficha" data-busca="alquiler alquilar renta">
+          <summary><b>Alquiler de equipos</b> <span>Alquila equipos por días y controla cuándo deben volver.</span></summary>
+          <ol><li>Elige el equipo y el cliente.</li><li>Escribe los días y cobra.</li><li>Al volver, regístralo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa el equipo al recibirlo de vuelta.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="hospedaje" aria-labelledby="c-hospedaje">
+        <h2 id="c-hospedaje">Hospedaje y parqueadero</h2>
+        <details class="ficha" data-busca="habitacion hotel huesped hospedaje">
+          <summary><b>Habitaciones</b> <span>Muestra qué habitaciones están libres u ocupadas y cobra la estadía.</span></summary>
+          <ol><li>Elige una habitación libre.</li><li>Registra al huésped y las noches.</li><li>Al salir, cobra la estadía y lo consumido.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Marca la habitación en aseo al salir el huésped.</p></div>
+        </details>
+        <details class="ficha" data-busca="reserva">
+          <summary><b>Reservas</b> <span>Aparta fechas u horarios para un cliente.</span></summary>
+          <ol><li>Elige la fecha y el cliente.</li><li>Registra el anticipo si lo hay.</li><li>Confirma la reserva.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Confirma con el cliente un día antes.</p></div>
+        </details>
+        <details class="ficha" data-busca="parqueadero parqueo vehiculo carro moto">
+          <summary><b>Parqueadero</b> <span>Registra la entrada y salida de vehículos y cobra por el tiempo.</span></summary>
+          <ol><li>Al entrar, escribe la placa.</li><li>Al salir, búscala.</li><li>Cobra el tiempo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa al cierre qué vehículos siguen adentro.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="mayoristas" aria-labelledby="c-mayoristas">
+        <h2 id="c-mayoristas">Mayoristas</h2>
+        <details class="ficha" data-busca="pedido ruta preventa">
+          <summary><b>Pedidos y rutas</b> <span>Toma pedidos de clientes por ruta para despacharlos después.</span></summary>
+          <ol><li>Crea el pedido con cliente y productos.</li><li>Organízalos por ruta.</li><li>Al entregar, conviértelo en venta.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Arma las rutas el día anterior.</p></div>
+        </details>
+        <details class="ficha" data-busca="envase retornable canasta">
+          <summary><b>Envases retornables</b> <span>Controla los envases retornables que se prestan y se devuelven.</span></summary>
+          <ol><li>Al vender, marca los envases que se lleva el cliente.</li><li>Cuando los devuelva, regístralo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa cada semana quién tiene envases tuyos.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="numeros" aria-labelledby="c-numeros">
+        <h2 id="c-numeros">Números</h2>
+        <details class="ficha" data-busca="reporte informe">
+          <summary><b>Reportes</b> <span>Muestra ventas por día, producto, cajero y medio de pago; también en PDF.</span></summary>
+          <ol><li>Elige el reporte y las fechas.</li><li>Mira el resultado en pantalla.</li><li>Expórtalo o pídeselo al asistente por correo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa las ventas de la semana cada lunes.</p><p>También le puedes preguntar al asistente: ¿cuánto vendí este mes?</p></div>
+        </details>
+        <details class="ficha" data-busca="ganancia utilidad margen">
+          <summary><b>Ganancias</b> <span>Te dice cuánto te deja cada venta y cada producto, restando el costo.</span></summary>
+          <ol><li>Elige las fechas.</li><li>Mira la ganancia total y por producto.</li><li>Ordena para ver lo que más y lo que menos deja.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Ten el costo al día; sin él la ganancia no es real.</p><p>Vende más lo que deja buen margen.</p></div>
+        </details>
+        <details class="ficha" data-busca="contabilidad contable">
+          <summary><b>Contabilidad</b> <span>Ordena ventas, compras y gastos para el contador.</span></summary>
+          <ol><li>Elige el período.</li><li>Revisa los movimientos.</li><li>Exporta el archivo para el contador.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Envía la información al contador cada mes, no al final del año.</p></div>
+        </details>
+        <details class="ficha" data-busca="">
+          <summary><b>DIAN y facturación electrónica</b> <span>HGprok arma la factura electrónica y la deja lista para conectar con tu proveedor. Viene apagada de fábrica.</span></summary>
+          <ol><li>Elige tu proveedor tecnológico de facturación.</li><li>Escríbenos y revisamos la conexión para tu caso.</li><li>Mientras tanto, vende normal: el tiquete sale igual.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa con tu contador si tu negocio está obligado a facturar electrónicamente.</p></div>
+        </details>
+      </section>
+      <section class="capitulo" id="administrar" aria-labelledby="c-administrar">
+        <h2 id="c-administrar">Administrar</h2>
+        <details class="ficha" data-busca="usuario empleado cajero permiso rol">
+          <summary><b>Usuarios</b> <span>Crea las cuentas de quienes usan el sistema y decide qué puede hacer cada uno.</span></summary>
+          <ol><li>Pulsa Nuevo usuario.</li><li>Escribe el nombre, elige el rol y una clave inicial.</li><li>Guarda. La persona cambia la clave al entrar.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Cada persona con su propio usuario: así sabes quién hizo qué.</p><p>Dales a los cajeros solo lo que necesitan.</p><p>Desactiva al usuario de quien ya no trabaja.</p></div>
+        </details>
+        <details class="ficha" data-busca="registro auditoria">
+          <summary><b>Registros y auditoría</b> <span>Muestra quién hizo cada operación delicada: anulaciones, descuentos, devoluciones y cambios.</span></summary>
+          <ol><li>Entra a Registros.</li><li>Filtra por fecha, usuario o tipo.</li><li>Abre un registro para ver el detalle.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revísalo cada semana.</p><p>Si ves muchas anulaciones de un cajero, pregúntale al asistente por las alertas de cajeros.</p></div>
+        </details>
+        <details class="ficha" data-busca="datos del negocio datos de mi negocio logo nit">
+          <summary><b>Datos del negocio</b> <span>Tiene el nombre, el NIT, la dirección y el logo que salen en el tiquete.</span></summary>
+          <ol><li>Entra a Datos del negocio.</li><li>Revisa nombre, NIT, dirección y teléfono.</li><li>Carga el logo y guarda.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Revisa que el NIT esté bien: lo usan la licencia y la factura.</p><p>Un logo claro se ve mejor en el tiquete.</p></div>
+        </details>
+        <details class="ficha" data-busca="administracion dispositivo impresora balanza configuracion impuesto">
+          <summary><b>Administración del sistema</b> <span>Configura impresora, balanza, impuestos y otras opciones del sistema.</span></summary>
+          <ol><li>Entra a Administración.</li><li>Elige lo que quieres configurar.</li><li>Guarda y prueba.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Haz una venta de prueba después de cambiar la impresora o la balanza.</p></div>
+        </details>
+        <details class="ficha" data-busca="mensajeria whatsapp correo mensaje">
+          <summary><b>Mensajería</b> <span>Envía tiquetes, reportes y avisos por correo o WhatsApp.</span></summary>
+          <ol><li>Configura el correo o el WhatsApp del negocio.</li><li>Prueba con un mensaje.</li><li>Pídele reportes al asistente y él los envía.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Usa un correo solo para el negocio.</p></div>
+        </details>
+        <details class="ficha" data-busca="ia inteligencia artificial chat">
+          <summary><b>Asistente</b> <span>Responde con los datos de tu negocio, te avisa de lo raro y te explica cada módulo.</span></summary>
+          <ol><li>Escríbele como le hablarías a una persona.</li><li>Pregunta por ventas, productos, clientes o caja.</li><li>Pídele un reporte por correo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Pregúntale cada mañana cómo va el negocio.</p><p>Revisa las alertas que te muestra.</p></div>
+        </details>
+        <details class="ficha" data-busca="nube copia de seguridad respaldo backup">
+          <summary><b>Guardado en la nube</b> <span>Guarda una copia de tu información fuera del equipo, en OneDrive, Google Drive o Dropbox.</span></summary>
+          <ol><li>Entra a Nube.</li><li>Elige tu nube y conéctala.</li><li>Guarda la clave de recuperación.</li><li>La copia se hace sola cada día.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Guarda la clave de recuperación en papel, lejos del equipo.</p><p>Revisa de vez en cuando que la última copia sea reciente.</p></div>
+        </details>
+        <details class="ficha" data-busca="actualizacion actualizar version">
+          <summary><b>Actualizaciones</b> <span>Te avisa cuando hay una versión nueva y la instala sin perder tus datos.</span></summary>
+          <ol><li>Entra a Actualizaciones.</li><li>Pulsa Actualizar cuando haya una nueva.</li><li>El programa se cierra y vuelve a abrir solo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Actualiza al final del día, con la caja cerrada.</p></div>
+        </details>
+        <details class="ficha" data-busca="suscripcion licencia">
+          <summary><b>Pago de suscripción</b> <span>Muestra el estado de tu licencia y cuándo vence.</span></summary>
+          <ol><li>Entra a Pago de suscripción.</li><li>Revisa la fecha de vencimiento.</li><li>Renueva antes de que venza.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Renueva con tiempo para no quedarte sin vender.</p></div>
+        </details>
+        <details class="ficha" data-busca="verificacion verificar el sistema">
+          <summary><b>Verificación del sistema</b> <span>Revisa que la base, la impresora y los equipos estén funcionando bien.</span></summary>
+          <ol><li>Entra a Verificación del sistema.</li><li>Pulsa Verificar.</li><li>Sigue lo que te indique si algo sale en rojo.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Úsala cuando algo se vea raro, antes de llamar a soporte.</p></div>
+        </details>
+        <details class="ficha" data-busca="diseno apariencia colores tema">
+          <summary><b>Diseño</b> <span>Cambia cómo se ve el sistema: colores y tamaño de letra.</span></summary>
+          <ol><li>Entra a Diseño.</li><li>Elige los colores y el tamaño.</li><li>Guarda y mira el cambio.</li></ol>
+          <div class="consejo"><strong>Consejo</strong><p>Usa letra grande si la pantalla está lejos del cajero.</p></div>
+        </details>
+      </section>
+<!-- /modulos -->
+          <p>¿No encontraste lo que buscabas? <a href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20tengo%20una%20duda%20sobre%20c%C3%B3mo%20usar%20HGprok" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-fila">
+      <p class="copia">© 2026 HG Technology</p>
+      <nav aria-label="Enlaces del pie">
+        <a href="terminos.html">Términos de uso</a>
+        <a href="politica-de-datos.html">Política de privacidad</a>
+        <a href="manual.html">Manual de usuario</a>
+        <a href="colabora.html">Colabora con nosotros</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <a href="index.html#contacto">Contáctanos</a>
+      </nav>
+    </div>
+    <div class="pie-fila">
+      <!-- Redes: a cada enlace le falta su href="https://..." y cambiar el aria-label por el nombre solo. Luego se quita el marcador. -->
+      <ul class="redes"><li><a class="red" aria-label="Facebook, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.446 18.627.073 12 .073S0 5.446 0 12.073c0 5.990 4.388 10.954 10.125 11.854v-8.385H7.078v-3.470h3.047V9.430c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.830c-1.491 0-1.956.925-1.956 1.874v2.250h3.328l-.532 3.470h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></li><li><a class="red" aria-label="Instagram, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.200A4.800 4.800 0 0 0 2.200 7v10A4.800 4.800 0 0 0 7 21.800h10a4.800 4.800 0 0 0 4.800-4.800V7A4.800 4.800 0 0 0 17 2.200zm5 3.700a6.100 6.100 0 1 1 0 12.200 6.100 6.100 0 0 1 0-12.200zm0 2.200a3.900 3.900 0 1 0 0 7.800 3.900 3.900 0 0 0 0-7.800zm6.400-3.900a1.450 1.450 0 1 1 0 2.900 1.450 1.450 0 0 1 0-2.900z" fill-rule="evenodd"/></svg></a></li><li><a class="red" aria-label="TikTok, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.525.020c1.310-.020 2.610-.010 3.910-.020.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.050-2.890-.350-4.200-.970-.570-.260-1.100-.590-1.620-.930-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.080-2.860-.310-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg></a></li><li><a class="red" aria-label="YouTube, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 3.500h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zm5.600 4.700v7.600L16.200 12z" fill-rule="evenodd"/></svg></a></li><li><a class="red" aria-label="WhatsApp, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0 0 20.463 3.488 11.815 11.815 0 0 0 12.050 0zm0 2.008c2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.884-9.884zM8.500 6.200c-.200-.450-.420-.460-.620-.470h-.530c-.180 0-.480.070-.730.340-.250.270-.960.940-.960 2.290s.980 2.650 1.120 2.840c.140.180 1.900 3.040 4.690 4.140 2.320.910 2.790.730 3.290.690.510-.050 1.630-.670 1.860-1.310.230-.640.230-1.190.160-1.310-.070-.110-.250-.180-.530-.320-.270-.140-1.630-.800-1.880-.890-.250-.090-.440-.140-.620.140-.180.270-.710.890-.870 1.070-.160.180-.320.210-.590.070-.280-.140-1.160-.430-2.210-1.360-.820-.730-1.370-1.630-1.530-1.900-.160-.280-.020-.430.120-.560.120-.120.280-.320.410-.480.140-.160.180-.280.280-.460.090-.180.050-.340-.020-.480-.070-.140-.600-1.500-.840-2.040z" fill-rule="evenodd"/></svg></a></li></ul>
+      <p><span class="marcador">&lt;enlaces de las redes por confirmar&gt;</span></p>
+    </div>
+    <p class="pie-aviso">HG Technology nunca te pide claves, códigos ni acceso remoto a tu equipo. HGprok solo se instala con nosotros: este sitio no tiene descargas. Quejas de consumo: <a href="https://www.sic.gov.co/" rel="noopener">Superintendencia de Industria y Comercio</a>.</p>
+  </footer>
+</body>
+</html>

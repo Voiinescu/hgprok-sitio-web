@@ -1,34 +1,31 @@
 # Estado actual
 
-Actualizado: 2026-12-20.
+Actualizado: 2026-12-22.
 
 ## Que esta publicado
 
-- **Sitio en linea:** `https://voiinescu.github.io/hgprok-sitio-web/`, con GitHub Pages desde `main` y la
-  raiz del repositorio publico `Voiinescu/hgprok-sitio-web` (WEB-02).
-- **Primera version completa** (WEB-01): portada, 40 negocios, diferencias, modulos, ediciones, videos,
-  preguntas, contacto y politica de datos. Ver [[SITIO]].
-- **Revisado en el navegador el 2026-12-20**, ya publicado: portada y politica cargan con estilos y logo, los
-  40 negocios aparecen, sin scroll horizontal a 375 px (celular) ni en escritorio. La pagina 404 carga sus
-  estilos desde `/hgprok-sitio-web/` (commit `7e7cc18`).
+- **Sitio en linea:** `https://voiinescu.github.io/hgprok-sitio-web/`, con GitHub Pages desde `main` y la raiz del
+  repositorio publico `Voiinescu/hgprok-sitio-web`.
+- **"Atiende" es el sitio principal** desde el 2026-12-22 (WEB-13): el mostrador que se juega, los 40 negocios, modulos,
+  precios, videos, nosotros y preguntas. Paginas nuevas: manual, colabora y terminos. Ver [[SITIO]].
+- La carpeta `propuestas/` ya no existe; esas direcciones muestran la pagina 404.
 
 ## Que se ve como marcador en el sitio publicado
 
-Esta en linea, pero todavia no sirve para vender en serio:
-
 | Que | Como se ve hoy | Pendiente |
 |---|---|---|
-| WhatsApp | Los 7 botones llevan a `wa.me/<numero>` y no abren ningun chat | WEB-03 |
-| Precios | `<precio por definir>` en las tres ediciones | WEB-04 |
+| WhatsApp | Los botones llevan a `wa.me/<numero>` y no abren ningun chat | WEB-03 |
+| Precios | Puestos, con el marcador "precios en revision por el equipo"; faltan varias cajas, factura electronica, GB adicional e IVA | WEB-04 |
 | Videos | Enlaces `VIDEO_1` a `VIDEO_4` que no abren ningun video | WEB-06 |
-| Politica de datos | Aviso "Version preliminar" y datos entre `< >` | WEB-07 |
+| Politica y terminos | Aviso "Version preliminar" y datos entre `< >` | WEB-07 |
+| Redes | Iconos sin enlace | WEB-15 |
+| Colaborar | Sin condiciones | WEB-16 |
 
 ## Esta semana
 
-1. Invitar al equipo como colaboradores del repositorio (WEB-10, Maikol).
-2. Llevar al equipo las decisiones de WEB-03 a WEB-08.
-3. Rediseno (WEB-13): las cuatro propuestas (1 "Tablero y Tiquete", 2 "Tu tiquete", 3 "Abre la persiana" y 4 "La Tirilla") se ven en
-   https://voiinescu.github.io/hgprok-sitio-web/propuestas/ para revisarlas con el equipo. La pagina principal sigue siendo la primera version.
+1. Que el equipo revise el sitio y decida los precios (WEB-04) y el numero de WhatsApp (WEB-03).
+2. Hander revisa el manual (WEB-17) y sube los videos (WEB-06).
+3. Invitar al equipo como colaboradores del repositorio (WEB-10, Maikol).
 
 ## Bloqueado
 

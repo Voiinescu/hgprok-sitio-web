@@ -3,449 +3,610 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HGprok · Un POS para cada negocio</title>
-  <meta name="description" content="HGprok es un punto de venta para 40 tipos de negocio en Colombia. Se adapta a tu negocio, funciona sin internet y cuida tu plata. De HG Technology.">
-  <meta name="theme-color" content="#16181c">
+  <title>HGprok · El punto de venta que se ajusta a tu negocio</title>
+  <meta name="description" content="HGprok es un punto de venta que se ajusta a 40 tipos de negocio en Colombia. Atiende a tres clientes y pruébalo. De HG Technology.">
+  <meta name="theme-color" content="#FFBE1A">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="HGprok · Un POS para cada negocio">
-  <meta property="og:description" content="Punto de venta para 40 tipos de negocio en Colombia. Funciona sin internet y cuida tu plata.">
+  <meta property="og:title" content="HGprok · El punto de venta que se ajusta a tu negocio">
+  <meta property="og:description" content="Para 40 tipos de negocio en Colombia. Funciona sin internet y cuida tu plata. Atiende a tres clientes y pruébalo.">
   <link rel="icon" type="image/png" href="img/emblema-hg.png">
+  <link rel="preload" href="fuentes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/sitio.css">
+  <script defer src="js/personas.js"></script>
+  <script defer src="js/atiende.js"></script>
   <!--
-    Analítica: Cloudflare Web Analytics (sin cookies, no necesita aviso).
-    Si el sitio queda en Cloudflare Pages, actívala desde el panel (Web Analytics > Add a site) y no hace falta este código.
-    En otro hosting, quita el comentario y cambia <token> por el que da Cloudflare:
+    Analítica: Cloudflare Web Analytics (sin cookies, no necesita aviso). Quita el comentario y cambia <token> por el que da Cloudflare:
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "<token>"}'></script>
   -->
 </head>
 <body>
-  <svg width="0" height="0" class="oculto" aria-hidden="true" focusable="false">
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.2 1 4.2 2.6 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8s-3.9-8-9-8Zm-4 9.3a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
-  </svg>
-
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <header class="encabezado">
-    <div class="contenedor">
-      <a class="marca" href="#inicio">
-        <img src="img/emblema-hg.png" alt="" width="36" height="36">
-        <span>HGprok</span>
-      </a>
-      <nav class="menu" aria-label="Secciones">
-        <ul>
-          <li><a href="#negocios">Negocios</a></li>
-          <li><a href="#diferencias">Por qué HGprok</a></li>
-          <li><a href="#modulos">Módulos</a></li>
-          <li><a href="#ediciones">Ediciones</a></li>
-          <li><a href="#videos">Videos</a></li>
-          <li><a href="#preguntas">Preguntas</a></li>
-        </ul>
-      </nav>
-      <a class="boton boton-whatsapp boton-chico" href="https://wa.me/<numero>?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20HGprok%20para%20mi%20negocio" rel="noopener">
-        <svg class="icono" aria-hidden="true"><use href="#i-chat"/></svg>
-        WhatsApp
-      </a>
-    </div>
-  </header>
-
   <main id="contenido">
-    <section class="portada" id="inicio">
-      <div class="contenedor">
-        <span class="antetitulo">Punto de venta para Colombia</span>
-        <h1>Un POS para cada negocio</h1>
-        <p class="bajada">Eliges qué negocio tienes y HGprok enciende solo lo que usas: los módulos, las unidades de medida, las categorías y los impuestos. Funciona sin internet y está hecho para que no se te pierda plata.</p>
-        <div class="acciones">
-          <a class="boton boton-whatsapp" href="https://wa.me/<numero>?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20HGprok%20para%20mi%20negocio" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-chat"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-          <a class="boton boton-secundario" href="#negocios">Mira los 40 negocios</a>
-        </div>
-        <ul class="datos">
-          <li><strong>40</strong><span>tipos de negocio</span></li>
-          <li><strong>7</strong><span>familias de negocio</span></li>
-          <li><strong>Sin internet</strong><span>vendes igual</span></li>
-          <li><strong>1 o varias</strong><span>cajas</span></li>
-        </ul>
-      </div>
-    </section>
+    <section class="local" id="local" aria-labelledby="titulo">
+      <div class="pared" id="pared">
+        <div class="fondo"></div>
+        <header class="barra">
+          <a class="marca" href="#local"><img src="img/emblema-hg.png" alt="" width="36" height="36"><span>HGprok</span></a>
+          <nav class="menu" id="menu" aria-label="Secciones">
+            <a href="#negocios">Negocios</a>
+            <a href="#dentro">Módulos</a>
+            <a href="#precios">Precios</a>
+            <a href="#videos">Videos</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#preguntas">Preguntas</a>
+          </nav>
+          <button class="sonido" id="sonido" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="onda" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="oculto">Sonido</span></button>
+          <a class="boton oscuro chico" id="enviar0" href="https://wa.me/&lt;numero&gt;" rel="noopener">WhatsApp</a>
+          <button class="abrir-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button>
+        </header>
 
-    <section class="seccion" id="negocios" aria-labelledby="titulo-negocios">
-      <div class="contenedor">
-        <h2 id="titulo-negocios">40 negocios, cada uno con lo suyo</h2>
-        <p class="intro">Una ferretería cotiza; un supermercado vende por peso; un restaurante maneja mesas y comandas. HGprok trae un perfil para cada tipo de negocio y tú solo ves lo que te sirve.</p>
-        <div class="rejilla">
-          <article class="tarjeta">
-            <h3>Víveres y alimentación <span class="cuenta">8</span></h3>
-            <ul class="lista">
-              <li>Supermercado</li>
-              <li>Minimercado</li>
-              <li>Cafetería</li>
-              <li>Carnicería y pescadería</li>
-              <li>Fruver</li>
-              <li>Panadería</li>
-              <li>Licorera y cigarrería</li>
-              <li>Tienda de 5 mil y souvenirs</li>
-            </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Comercio general <span class="cuenta">17</span></h3>
-            <ul class="lista">
-              <li>Papelería</li>
-              <li>Miscelánea</li>
-              <li>Droguería y farmacia</li>
-              <li>Tienda naturista</li>
-              <li>Tienda de ropa y boutique</li>
-              <li>Zapatería</li>
-              <li>Tienda de tecnología</li>
-              <li>Pet shop y veterinaria</li>
-              <li>Joyería y relojería</li>
-              <li>Tienda de deportes y suplementos</li>
-              <li>Floristería</li>
-              <li>Tienda de cosméticos y belleza</li>
-              <li>Óptica y consultorio</li>
-              <li>Almacén de electrodomésticos</li>
-              <li>Casa de empeño y compraventa</li>
-              <li>Colegio</li>
-              <li>Club, gimnasio y canchas</li>
-            </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Construcción, ferretería y vehículos <span class="cuenta">5</span></h3>
-            <ul class="lista">
-              <li>Ferretería</li>
-              <li>Almacén de pinturas</li>
-              <li>Repuestos para motos y vehículos</li>
-              <li>Parqueadero</li>
-              <li>Insumos agrícolas y fertilizantes</li>
-            </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Gastronomía y entretenimiento <span class="cuenta">3</span></h3>
-            <ul class="lista">
-              <li>Restaurante</li>
-              <li>Bar y gastrobar</li>
-              <li>Billar y centro de entretenimiento</li>
-            </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Servicios de mostrador <span class="cuenta">3</span></h3>
-            <ul class="lista">
-              <li>Peluquería, barbería y salón de belleza</li>
-              <li>Estudio de tatuajes</li>
-              <li>Servicio técnico</li>
-            </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Mayoristas y distribuidores <span class="cuenta">3</span></h3>
-            <ul class="lista">
-              <li>Distribuidor mayorista de bebidas</li>
-              <li>Distribuidor mayorista de supermercados</li>
-              <li>Distribuidor mayorista de materiales</li>
-            </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Hospedajes <span class="cuenta">1</span></h3>
-            <ul class="lista">
-              <li>Hotel, hostal o motel</li>
-            </ul>
-          </article>
-        </div>
-        <p class="nota">¿Tu negocio no está en la lista? Escríbenos y te decimos cuál perfil se le parece más.</p>
-      </div>
-    </section>
-
-    <section class="seccion seccion-alterna" id="diferencias" aria-labelledby="titulo-diferencias">
-      <div class="contenedor">
-        <h2 id="titulo-diferencias">Lo que nos hace diferentes</h2>
-        <p class="intro">No es un programa genérico con cien menús que nunca usas. Es un punto de venta pensado para el comercio colombiano.</p>
-        <div class="rejilla">
-          <article class="tarjeta diferencia">
-            <h3>Se adapta a tu negocio</h3>
-            <p>Al configurarlo eliges el tipo de negocio y el sistema enciende los módulos, las unidades, las categorías y los impuestos que ese negocio usa.</p>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Funciona sin internet</h3>
-            <p>Todo corre en el equipo de tu negocio. Si se cae el internet, sigues vendiendo.</p>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Cuida tu plata</h3>
-            <p>Caja con arqueo, autorización de un cargo superior para descuentos, anulaciones, devoluciones y descuadres, y una bitácora que delata si alguien la alteró.</p>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Hecho para la ley colombiana</h3>
-            <p>IVA, impuesto al consumo, impuestos saludables, bolsa plástica y los 12 tipos de documento de identidad. La facturación electrónica y el documento equivalente POS quedan listos para conectar con tu proveedor.</p>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Un asistente que te entiende</h3>
-            <p>Pregúntale «¿Cómo va el negocio hoy?» o «¿Cuánto gané este mes?» y te responde con tus propios números. Funciona en tu equipo, sin internet.</p>
-            <span class="marca-premium">Pro y Plus</span>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Factura con QR y PDF</h3>
-            <p>La factura sale al cobrar, con su código QR, y la puedes enviar en PDF por WhatsApp o por correo.</p>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Pantallas de apoyo</h3>
-            <p>Pantalla para tu cliente, cocina en una pantalla aparte o en una tablet por la misma red del negocio.</p>
-          </article>
-          <article class="tarjeta diferencia">
-            <h3>Habla claro</h3>
-            <p>Mensajes cortos y sencillos: «Producto guardado», «Caja cerrada». Nada de códigos raros en la pantalla.</p>
-          </article>
+        <div class="letrero">
+          <h1 id="titulo"><span class="frase" id="frase">El punto de venta que se ajusta a tu</span> <span class="rotulo" id="rotulo">panadería</span></h1>
         </div>
       </div>
+
+      <div class="elegir">
+        <div class="locales" id="locales" role="group" aria-label="Elige qué negocio atender"></div>
+        <label class="nombre-campo"><span>Ponle el nombre del tuyo</span><input id="nombre" type="text" maxlength="32" placeholder="Donde Rosa" autocomplete="off" spellcheck="false"></label>
+      </div>
+
+      <div class="escena" id="escena">
+        <div class="cliente" id="cliente" aria-hidden="true"></div>
+        <div class="globo" id="globo" aria-live="polite"></div>
+
+        <button class="router" id="router" type="button" aria-pressed="false">
+          <svg viewBox="0 0 120 90" aria-hidden="true"><use href="img/dibujos.svg#router"/><circle class="luz" cx="24" cy="60" r="4.500"/><circle class="luz" cx="40" cy="60" r="4.500"/><circle class="luz" cx="56" cy="60" r="4.500"/></svg>
+          <span id="router-texto">Internet</span>
+        </button>
+
+        <div class="mostrador"></div>
+        <svg class="bolsa" id="bolsa" viewBox="0 0 120 140" aria-hidden="true"><use href="img/dibujos.svg#bolsa"/></svg>
+
+        <div class="productos" id="productos" role="group" aria-label="Productos"></div>
+
+        <div class="lector" id="lector" aria-hidden="true"><span class="vidrio"><span class="laser"></span></span><span class="lector-texto">Lector</span></div>
+
+        <div class="cajon" id="cajon" role="group" aria-label="Cajón de la plata" hidden>
+          <div class="billetes" id="billetes"></div>
+        </div>
+        <div class="platico" id="platico" hidden></div>
+
+        <div class="pos" id="pos" role="group" aria-label="Pantalla de HGprok, de ejemplo">
+          <div class="tiquete" id="tiquete" aria-hidden="true"></div>
+          <div class="monitor">
+            <div class="lateral" aria-hidden="true"><i class="activo"></i><i></i><i></i><i></i><i></i></div>
+            <div class="pantalla">
+              <p class="pos-titulo"><strong id="pos-negocio">Panadería</strong><span id="pos-turno">Cliente 1 de 3</span></p>
+              <ul class="renglones" id="renglones"></ul>
+              <div class="pago" id="pago" hidden></div>
+              <div class="pos-pie">
+                <p class="total"><span id="total-rotulo">Total</span><output id="total">$ 0</output></p>
+                <button class="cobrar" id="cobrar" type="button" disabled>Cobrar</button>
+              </div>
+            </div>
+          </div>
+          <div class="pie-monitor" aria-hidden="true"></div>
+        </div>
+
+        <p class="pista" id="pista" aria-live="polite">Arrastra al lector lo que te piden. O tócalo.</p>
+      </div>
+
+      <div class="cierre" id="cierre" hidden>
+        <div class="factura" id="factura"></div>
+        <div class="cierre-lado">
+          <h2 id="cierre-titulo" tabindex="-1">Cerraste caja.</h2>
+          <p id="cierre-texto"></p>
+          <label class="nombre-campo grande"><span>¿Cómo se llama tu negocio?</span><input id="nombre2" type="text" maxlength="32" placeholder="Donde Rosa" autocomplete="off" spellcheck="false"></label>
+          <div class="acciones">
+            <a class="boton wa" id="enviar" href="https://wa.me/&lt;numero&gt;" rel="noopener">Quiero HGprok en mi negocio</a>
+            <button class="boton claro" id="guardar" type="button">Guardar mi factura</button>
+            <button class="boton texto" id="otra" type="button">Atender otro negocio</button>
+          </div>
+          <p class="menuda">Productos, precios y clientes de ejemplo. Lo que escribes se queda en tu navegador.</p>
+        </div>
+      </div>
+      <noscript><p class="sin-js">Activa JavaScript para atender el mostrador. Abajo está todo lo que hace HGprok.</p></noscript>
     </section>
 
-    <section class="seccion modulos" id="modulos" aria-labelledby="titulo-modulos">
-      <div class="contenedor">
-        <h2 id="titulo-modulos">Todo lo que hace HGprok</h2>
-        <p class="intro">Estos son los módulos por grupo. Lo que ves en tu pantalla depende de tu tipo de negocio y de tu edición.</p>
-        <div class="rejilla">
-          <article class="tarjeta">
-            <h3>Vender</h3>
-            <ul class="lista">
+    <section class="negocios" id="negocios" aria-labelledby="t-negocios">
+      <div class="cabeza">
+        <h2 id="t-negocios">Hay lugar para tu negocio</h2>
+        <p>Son 40 tipos de negocio y cada uno vende distinto. Toca el tuyo y mira qué le enciende HGprok.</p>
+      </div>
+      <div class="familias" id="familias" role="group" aria-label="Resalta una familia">
+        <button type="button" class="fam fam-viveres" data-f="viveres" aria-pressed="false">Víveres y alimentación</button>
+        <button type="button" class="fam fam-comercio" data-f="comercio" aria-pressed="false">Comercio general</button>
+        <button type="button" class="fam fam-construccion" data-f="construccion" aria-pressed="false">Construcción, ferretería y vehículos</button>
+        <button type="button" class="fam fam-gastronomia" data-f="gastronomia" aria-pressed="false">Gastronomía y entretenimiento</button>
+        <button type="button" class="fam fam-servicios" data-f="servicios" aria-pressed="false">Servicios de mostrador</button>
+        <button type="button" class="fam fam-mayoristas" data-f="mayoristas" aria-pressed="false">Mayoristas y distribuidores</button>
+        <button type="button" class="fam fam-hospedajes" data-f="hospedajes" aria-pressed="false">Hospedajes</button>
+      </div>
+      <ul class="estante" id="estante">
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Supermercado" aria-label="Supermercado" aria-expanded="false" data-dibujo="carrito" data-unidad="unidad" data-modulos="Listas de precios|Domicilios|Puntos de fidelización|Combos|Lotes y vencimientos|Fiado y cartera|Recaudos de terceros" data-impuestos="IVA|Productos excluidos de IVA|Impuestos saludables|Impuesto a la bolsa plástica" data-claves="ListasPrecios Domicilios Fidelizacion Combos Lotes Cartera Recaudos VentaRapidaMostrador VentaPorPeso EtiquetaBalanza CatalogoConCodigoBarras ControlLotes ControlVencimiento ProductosExcluidosIva ImpuestoBolsaPlastica ImpuestoSaludables VentaConDomicilio VentaConCombos VentaACredito CarteraClientes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#carrito"/></svg><span><b>Supermercado</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Cafetería" aria-label="Cafetería" aria-expanded="false" data-dibujo="tinto" data-unidad="unidad" data-modulos="Mesas|Comandas|Recetas|Producción|Combos|Domicilios|Puntos de fidelización|Apartados" data-impuestos="IVA|Impuesto al consumo" data-claves="Mesas Comandas Recetas Produccion Combos Domicilios Fidelizacion Apartados VentaRapidaMostrador VentaConMesas VentaConComanda RecetaEscandallo ProduccionInterna ImpuestoConsumoRestaurante PropinaSugerida VentaConCombos VentaConDomicilio VentaConApartado Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#tinto"/></svg><span><b>Cafetería</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Minimercado" aria-label="Minimercado" aria-expanded="false" data-dibujo="canasta" data-unidad="unidad" data-modulos="Combos|Fiado y cartera|Lotes y vencimientos|Domicilios|Puntos de fidelización|Listas de precios|Recaudos de terceros" data-impuestos="IVA|Productos excluidos de IVA|Impuesto a la bolsa plástica" data-claves="Combos Cartera Lotes Domicilios Fidelizacion ListasPrecios Recaudos VentaRapidaMostrador VentaPorPeso CatalogoConCodigoBarras ControlVencimiento ProductosExcluidosIva VentaACredito CarteraClientes ImpuestoBolsaPlastica VentaConDomicilio VentaConCombos EtiquetaBalanza ControlLotes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#canasta"/></svg><span><b>Minimercado</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Carnicería y pescadería" aria-label="Carnicería y pescadería" aria-expanded="false" data-dibujo="carne" data-unidad="kilo" data-modulos="Lotes y vencimientos|Producción|Fiado y cartera|Domicilios|Listas de precios" data-impuestos="IVA|Productos excluidos de IVA|Impuesto a la bolsa plástica" data-claves="Lotes Produccion Cartera Domicilios ListasPrecios VentaPorPeso EtiquetaBalanza ControlLotes ControlVencimiento RegistroSanitario VentaFraccionada ProduccionInterna VentaACredito CarteraClientes VentaConDomicilio ProductosExcluidosIva ImpuestoBolsaPlastica VentaMayorista Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#carne"/></svg><span><b>Carnicería</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Fruver" aria-label="Fruver" aria-expanded="false" data-dibujo="fruta" data-unidad="kilo" data-modulos="Domicilios|Fiado y cartera|Combos|Listas de precios" data-impuestos="IVA|Productos excluidos de IVA|Impuesto a la bolsa plástica" data-claves="Domicilios Cartera Combos ListasPrecios VentaPorPeso EtiquetaBalanza ControlVencimiento ProductosExcluidosIva VentaFraccionada VentaConDomicilio VentaRapidaMostrador VentaACredito CarteraClientes VentaConCombos ImpuestoBolsaPlastica VentaMayorista Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#fruta"/></svg><span><b>Fruver</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Panadería" aria-label="Panadería" aria-expanded="false" data-dibujo="pan" data-unidad="unidad" data-modulos="Recetas|Producción|Combos|Mesas|Apartados|Domicilios|Puntos de fidelización|Fiado y cartera" data-impuestos="IVA|Productos excluidos de IVA" data-claves="Recetas Produccion Combos Mesas Apartados Domicilios Fidelizacion Cartera VentaRapidaMostrador VentaPorPeso RecetaEscandallo ProduccionInterna ControlVencimiento RegistroSanitario VentaConCombos VentaConApartado VentaConDomicilio VentaACredito CarteraClientes ProductosExcluidosIva VentaConMesas Mercancia" data-jugar="panaderia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#pan"/></svg><span><b>Panadería</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Licorera y cigarrería" aria-label="Licorera y cigarrería" aria-expanded="false" data-dibujo="botella" data-unidad="unidad" data-modulos="Domicilios|Lotes y vencimientos|Combos|Fiado y cartera|Recaudos de terceros" data-impuestos="IVA|Impuesto a los licores|Impuesto a la bolsa plástica" data-claves="Domicilios Lotes Combos Cartera Recaudos VentaRapidaMostrador CatalogoConCodigoBarras ImpuestoLicores VentaConDomicilio ControlVencimiento VentaConCombos VentaACredito CarteraClientes ImpuestoBolsaPlastica ControlLotes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#botella"/></svg><span><b>Licorera</b></span></button></li>
+        <li class="puesto fam-viveres" data-f="viveres"><button type="button" data-nombre="Tienda de 5 mil y souvenirs" aria-label="Tienda de 5 mil y souvenirs" aria-expanded="false" data-dibujo="souvenir" data-unidad="unidad" data-modulos="Combos|Puntos de fidelización|Recaudos de terceros" data-impuestos="IVA" data-claves="Combos Fidelizacion Recaudos VentaRapidaMostrador CatalogoConCodigoBarras VentaConCombos Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#souvenir"/></svg><span><b>Todo a 5 mil</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Papelería" aria-label="Papelería" aria-expanded="false" data-dibujo="lapiz" data-unidad="unidad" data-modulos="Cotizaciones|Listas de precios|Combos|Bonos y vales|Fiado y cartera|Recaudos de terceros" data-impuestos="IVA|Productos excluidos de IVA" data-claves="Cotizaciones ListasPrecios Combos Bonos Cartera Recaudos VentaRapidaMostrador CatalogoConCodigoBarras VentaFraccionada CotizacionPrevia ProductosExcluidosIva VentaConCombos VentaACredito CarteraClientes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#lapiz"/></svg><span><b>Papelería</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Miscelánea" aria-label="Miscelánea" aria-expanded="false" data-dibujo="botones" data-unidad="unidad" data-modulos="Combos|Bonos y vales|Fiado y cartera|Apartados|Recaudos de terceros" data-impuestos="IVA" data-claves="Combos Bonos Cartera Apartados Recaudos VentaRapidaMostrador CatalogoConCodigoBarras VentaConCombos VentaACredito CarteraClientes VentaConApartado Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#botones"/></svg><span><b>Miscelánea</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Droguería y farmacia" aria-label="Droguería y farmacia" aria-expanded="false" data-dibujo="jarabe" data-unidad="unidad" data-modulos="Lotes y vencimientos|Fórmula médica|Domicilios|Fiado y cartera|Combos|Puntos de fidelización|Recaudos de terceros" data-impuestos="IVA|Productos excluidos de IVA" data-claves="Lotes FormulaMedica Domicilios Cartera Combos Fidelizacion Recaudos VentaRapidaMostrador CatalogoConCodigoBarras ControlLotes ControlVencimiento RegistroSanitario FormulaMedicaRequerida MedicamentoControlado ProductosExcluidosIva VentaConDomicilio VentaFraccionada VentaConCombos CarteraClientes Mercancia" data-jugar="drogueria"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#jarabe"/></svg><span><b>Droguería</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Tienda naturista" aria-label="Tienda naturista" aria-expanded="false" data-dibujo="hoja" data-unidad="unidad" data-modulos="Lotes y vencimientos|Puntos de fidelización|Bonos y vales|Domicilios" data-impuestos="IVA" data-claves="Lotes Fidelizacion Bonos Domicilios VentaRapidaMostrador CatalogoConCodigoBarras ControlLotes ControlVencimiento RegistroSanitario VentaConDomicilio Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#hoja"/></svg><span><b>Naturista</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Tienda de ropa y boutique" aria-label="Tienda de ropa y boutique" aria-expanded="false" data-dibujo="camiseta" data-unidad="unidad" data-modulos="Tallas y colores|Apartados|Comisiones|Puntos de fidelización|Bonos y vales|Combos" data-impuestos="IVA" data-claves="Variantes Apartados Comisiones Fidelizacion Bonos Combos VariantesTallaColor CatalogoConCodigoBarras VentaConApartado ComisionPorEmpleado VentaRapidaMostrador VentaConCombos Mercancia" data-jugar="boutique"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#camiseta"/></svg><span><b>Boutique</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Zapatería" aria-label="Zapatería" aria-expanded="false" data-dibujo="zapato" data-unidad="par" data-modulos="Tallas y colores|Apartados|Comisiones|Bonos y vales|Puntos de fidelización" data-impuestos="IVA" data-claves="Variantes Apartados Comisiones Bonos Fidelizacion VariantesTallaColor CatalogoConCodigoBarras VentaConApartado ComisionPorEmpleado VentaRapidaMostrador Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#zapato"/></svg><span><b>Zapatería</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Tienda de tecnología" aria-label="Tienda de tecnología" aria-expanded="false" data-dibujo="celular" data-unidad="unidad" data-modulos="Seriales e IMEI|Garantías|Órdenes de servicio|Apartados|Comisiones|Cotizaciones|Bonos y vales|Fiado y cartera" data-impuestos="IVA" data-claves="Series Garantias OrdenesServicio Apartados Comisiones Cotizaciones Bonos Cartera ControlSerialImei GarantiaPostVenta CatalogoConCodigoBarras OrdenTrabajo CotizacionPrevia VentaConApartado ComisionPorEmpleado VentaACredito CarteraClientes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#celular"/></svg><span><b>Tecnología</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Pet shop y veterinaria" aria-label="Pet shop y veterinaria" aria-expanded="false" data-dibujo="huella" data-unidad="unidad" data-modulos="Citas|Historial clínico|Lotes y vencimientos|Órdenes de servicio|Puntos de fidelización|Domicilios" data-impuestos="IVA" data-claves="Citas HistorialClinico Lotes OrdenesServicio Fidelizacion Domicilios AgendaCitas HistorialClinicoCliente ControlLotes ControlVencimiento RegistroSanitario VentaPorPeso VentaPorServicio InsumosPorServicio CatalogoConCodigoBarras VentaConDomicilio Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#huella"/></svg><span><b>Pet shop</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Joyería y relojería" aria-label="Joyería y relojería" aria-expanded="false" data-dibujo="anillo" data-unidad="unidad" data-modulos="Seriales e IMEI|Garantías|Apartados|Comisiones|Órdenes de servicio|Compraventa|Bonos y vales|Fiado y cartera" data-impuestos="IVA" data-claves="Series Garantias Apartados Comisiones OrdenesServicio Compraventa Bonos Cartera ControlSerialImei GarantiaPostVenta VentaConApartado ComisionPorEmpleado VentaPorPeso OrdenTrabajo CompraDeUsados VentaACredito CarteraClientes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#anillo"/></svg><span><b>Joyería</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Tienda de deportes y suplementos" aria-label="Tienda de deportes y suplementos" aria-expanded="false" data-dibujo="balon" data-unidad="unidad" data-modulos="Tallas y colores|Lotes y vencimientos|Puntos de fidelización|Comisiones|Bonos y vales|Combos" data-impuestos="IVA" data-claves="Variantes Lotes Fidelizacion Comisiones Bonos Combos VariantesTallaColor CatalogoConCodigoBarras ControlVencimiento RegistroSanitario ComisionPorEmpleado ControlLotes VentaConCombos Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#balon"/></svg><span><b>Deportes</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Floristería" aria-label="Floristería" aria-expanded="false" data-dibujo="ramo" data-unidad="ramo" data-modulos="Domicilios|Apartados|Cotizaciones|Producción|Bonos y vales" data-impuestos="IVA" data-claves="Domicilios Apartados Cotizaciones Produccion Bonos VentaConDomicilio VentaConApartado CotizacionPrevia ProduccionInterna ControlVencimiento VentaPorServicio Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#ramo"/></svg><span><b>Floristería</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Tienda de cosméticos y belleza" aria-label="Tienda de cosméticos y belleza" aria-expanded="false" data-dibujo="labial" data-unidad="unidad" data-modulos="Lotes y vencimientos|Puntos de fidelización|Comisiones|Bonos y vales|Combos" data-impuestos="IVA" data-claves="Lotes Fidelizacion Comisiones Bonos Combos CatalogoConCodigoBarras ControlLotes ControlVencimiento RegistroSanitario ComisionPorEmpleado VentaConCombos Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#labial"/></svg><span><b>Cosméticos</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Óptica y consultorio" aria-label="Óptica y consultorio" aria-expanded="false" data-dibujo="gafas" data-unidad="unidad" data-modulos="Citas|Historial clínico|Fórmula médica|Órdenes de servicio|Garantías|Cotizaciones|Fiado y cartera|Bonos y vales" data-impuestos="IVA" data-claves="Citas HistorialClinico FormulaMedica OrdenesServicio Garantias Cotizaciones Cartera Bonos AgendaCitas HistorialClinicoCliente FormulaMedicaRequerida OrdenTrabajo GarantiaPostVenta CotizacionPrevia VentaACredito RegistroSanitario CarteraClientes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#gafas"/></svg><span><b>Óptica</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Almacén de electrodomésticos" aria-label="Almacén de electrodomésticos" aria-expanded="false" data-dibujo="nevera" data-unidad="unidad" data-modulos="Seriales e IMEI|Garantías|Apartados|Fiado y cartera|Cotizaciones|Domicilios|Órdenes de servicio|Comisiones|Bonos y vales" data-impuestos="IVA" data-claves="Series Garantias Apartados Cartera Cotizaciones Domicilios OrdenesServicio Comisiones Bonos ControlSerialImei GarantiaPostVenta VentaConApartado VentaACredito CarteraClientes CotizacionPrevia VentaConDomicilio ComisionPorEmpleado OrdenTrabajo CatalogoConCodigoBarras Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#nevera"/></svg><span><b>Electro&shy;domésticos</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Casa de empeño y compraventa" aria-label="Casa de empeño y compraventa" aria-expanded="false" data-dibujo="reloj" data-unidad="unidad" data-modulos="Empeños|Compraventa|Seriales e IMEI|Fiado y cartera|Garantías|Apartados" data-impuestos="IVA" data-claves="Empenos Compraventa Series Cartera Garantias Apartados PrestamoConGarantia CompraDeUsados ControlSerialImei CarteraClientes VentaACredito VentaConApartado Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#reloj"/></svg><span><b>Compraventa</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Colegio" aria-label="Colegio" aria-expanded="false" data-dibujo="morral" data-unidad="servicio" data-modulos="Membresías y pensiones|Fiado y cartera|Tallas y colores|Apartados|Cotizaciones" data-impuestos="IVA|Productos excluidos de IVA" data-claves="Membresias Cartera Variantes Apartados Cotizaciones VentaPorServicio VentaACredito CarteraClientes VariantesTallaColor VentaConApartado ProductosExcluidosIva CotizacionPrevia Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#morral"/></svg><span><b>Colegio</b></span></button></li>
+        <li class="puesto fam-comercio" data-f="comercio"><button type="button" data-nombre="Club, gimnasio y canchas" aria-label="Club, gimnasio y canchas" aria-expanded="false" data-dibujo="pesa" data-unidad="servicio" data-modulos="Membresías y pensiones|Citas|Fiado y cartera|Puntos de fidelización|Comisiones|Lotes y vencimientos" data-impuestos="IVA" data-claves="Membresias Citas Cartera Fidelizacion Comisiones Lotes VentaPorServicio AgendaCitas TarifaPorHora VentaPorTiempo VentaACredito CarteraClientes ComisionPorEmpleado ControlVencimiento VentaRapidaMostrador ControlLotes Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#pesa"/></svg><span><b>Gimnasio</b></span></button></li>
+        <li class="puesto fam-construccion" data-f="construccion"><button type="button" data-nombre="Ferretería" aria-label="Ferretería" aria-expanded="false" data-dibujo="martillo" data-unidad="unidad" data-modulos="Cotizaciones|Listas de precios|Fiado y cartera|Domicilios|Combos|Referencias y aplicaciones|Despachos|Alquiler de equipos|Seriales e IMEI|Garantías|Comisiones" data-impuestos="IVA" data-claves="Cotizaciones ListasPrecios Cartera Domicilios Combos Referencias Despachos Alquileres Series Garantias Comisiones VentaFraccionada VentaPorPeso CatalogoConCodigoBarras CotizacionPrevia VentaMayorista VentaACredito CarteraClientes VentaConDomicilio VentaConCombos ControlSerialImei GarantiaPostVenta ComisionPorEmpleado Mercancia" data-jugar="ferreteria"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#martillo"/></svg><span><b>Ferretería</b></span></button></li>
+        <li class="puesto fam-construccion" data-f="construccion"><button type="button" data-nombre="Almacén de pinturas" aria-label="Almacén de pinturas" aria-expanded="false" data-dibujo="pintura" data-unidad="galón" data-modulos="Mezclas de pintura|Cotizaciones|Listas de precios|Fiado y cartera|Combos|Domicilios|Despachos" data-impuestos="IVA" data-claves="Tintometria Cotizaciones ListasPrecios Cartera Combos Domicilios Despachos MezclaTintometrica VentaFraccionada CotizacionPrevia VentaMayorista VentaACredito CatalogoConCodigoBarras CarteraClientes VentaConCombos VentaConDomicilio Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#pintura"/></svg><span><b>Pinturas</b></span></button></li>
+        <li class="puesto fam-construccion" data-f="construccion"><button type="button" data-nombre="Repuestos para motos y vehículos" aria-label="Repuestos para motos y vehículos" aria-expanded="false" data-dibujo="llanta" data-unidad="unidad" data-modulos="Referencias y aplicaciones|Seriales e IMEI|Garantías|Cotizaciones|Listas de precios|Fiado y cartera|Órdenes de servicio|Comisiones|Apartados" data-impuestos="IVA" data-claves="Referencias Series Garantias Cotizaciones ListasPrecios Cartera OrdenesServicio Comisiones Apartados ControlSerialImei GarantiaPostVenta CotizacionPrevia VentaMayorista VentaACredito CatalogoConCodigoBarras OrdenTrabajo CarteraClientes ComisionPorEmpleado VentaConApartado InsumosPorServicio Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#llanta"/></svg><span><b>Repuestos</b></span></button></li>
+        <li class="puesto fam-construccion" data-f="construccion"><button type="button" data-nombre="Parqueadero" aria-label="Parqueadero" aria-expanded="false" data-dibujo="parqueo" data-unidad="hora" data-modulos="Parqueadero|Fiado y cartera" data-impuestos="IVA" data-claves="Parqueadero Cartera ControlParqueo TarifaPorHora VentaPorTiempo VentaPorServicio SinInventarioFisico VentaACredito CarteraClientes"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#parqueo"/></svg><span><b>Parqueadero</b></span></button></li>
+        <li class="puesto fam-construccion" data-f="construccion"><button type="button" data-nombre="Insumos agrícolas y fertilizantes" aria-label="Insumos agrícolas y fertilizantes" aria-expanded="false" data-dibujo="bulto" data-unidad="bulto" data-modulos="Lotes y vencimientos|Fórmula médica|Cotizaciones|Listas de precios|Fiado y cartera|Domicilios|Combos|Despachos|Alquiler de equipos" data-impuestos="IVA" data-claves="Lotes FormulaMedica Cotizaciones ListasPrecios Cartera Domicilios Combos Despachos Alquileres VentaPorPeso ControlLotes ControlVencimiento RegistroSanitario VentaMayorista VentaACredito CarteraClientes CotizacionPrevia VentaFraccionada FormulaMedicaRequerida VentaConDomicilio VentaConCombos Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#bulto"/></svg><span><b>Agrícola</b></span></button></li>
+        <li class="puesto fam-gastronomia" data-f="gastronomia"><button type="button" data-nombre="Restaurante" aria-label="Restaurante" aria-expanded="false" data-dibujo="almuerzo" data-unidad="plato" data-modulos="Mesas|Comandas|Recetas|Producción|Combos|Domicilios|Reservas|Comisiones|Puntos de fidelización|Bonos y vales|Fiado y cartera" data-impuestos="IVA|Impuesto al consumo" data-claves="Mesas Comandas Recetas Produccion Combos Domicilios Reservas Comisiones Fidelizacion Bonos Cartera VentaConMesas VentaConComanda RecetaEscandallo ProduccionInterna ImpuestoConsumoRestaurante PropinaSugerida VentaConCombos VentaConDomicilio VentaRapidaMostrador VentaACredito CarteraClientes Mercancia" data-jugar="restaurante"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#almuerzo"/></svg><span><b>Restaurante</b></span></button></li>
+        <li class="puesto fam-gastronomia" data-f="gastronomia"><button type="button" data-nombre="Bar y gastrobar" aria-label="Bar y gastrobar" aria-expanded="false" data-dibujo="cerveza" data-unidad="unidad" data-modulos="Mesas|Comandas|Recetas|Combos|Reservas|Comisiones|Bonos y vales|Puntos de fidelización" data-impuestos="IVA|Impuesto al consumo|Impuesto a los licores" data-claves="Mesas Comandas Recetas Combos Reservas Comisiones Bonos Fidelizacion VentaConMesas VentaConComanda RecetaEscandallo ImpuestoLicores ImpuestoConsumoRestaurante PropinaSugerida VentaConCombos VentaRapidaMostrador Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#cerveza"/></svg><span><b>Bar</b></span></button></li>
+        <li class="puesto fam-gastronomia" data-f="gastronomia"><button type="button" data-nombre="Billar y centro de entretenimiento" aria-label="Billar y centro de entretenimiento" aria-expanded="false" data-dibujo="bola8" data-unidad="hora" data-modulos="Mesas|Comandas|Combos|Recetas|Reservas|Membresías y pensiones|Puntos de fidelización" data-impuestos="IVA|Impuesto al consumo|Impuesto a los licores" data-claves="Mesas Comandas Combos Recetas Reservas Membresias Fidelizacion VentaPorTiempo TarifaPorHora VentaConMesas VentaConComanda ImpuestoLicores ImpuestoConsumoRestaurante VentaRapidaMostrador RecetaEscandallo VentaConCombos Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#bola8"/></svg><span><b>Billar</b></span></button></li>
+        <li class="puesto fam-servicios" data-f="servicios"><button type="button" data-nombre="Peluquería, barbería y salón de belleza" aria-label="Peluquería, barbería y salón de belleza" aria-expanded="false" data-dibujo="corte" data-unidad="servicio" data-modulos="Citas|Comisiones|Puntos de fidelización|Membresías y pensiones|Bonos y vales|Historial clínico|Consentimientos" data-impuestos="IVA" data-claves="Citas Comisiones Fidelizacion Membresias Bonos HistorialClinico Consentimientos AgendaCitas VentaPorServicio ComisionPorEmpleado PropinaSugerida InsumosPorServicio VentaRapidaMostrador HistorialClinicoCliente Mercancia" data-jugar="barberia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#corte"/></svg><span><b>Peluquería</b></span></button></li>
+        <li class="puesto fam-servicios" data-f="servicios"><button type="button" data-nombre="Estudio de tatuajes" aria-label="Estudio de tatuajes" aria-expanded="false" data-dibujo="tatuaje" data-unidad="sesión" data-modulos="Citas|Comisiones|Cotizaciones|Historial clínico|Consentimientos|Bonos y vales" data-impuestos="IVA" data-claves="Citas Comisiones Cotizaciones HistorialClinico Consentimientos Bonos AgendaCitas VentaPorServicio ComisionPorEmpleado CotizacionPrevia InsumosPorServicio HistorialClinicoCliente RegistroSanitario Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#tatuaje"/></svg><span><b>Tatuajes</b></span></button></li>
+        <li class="puesto fam-servicios" data-f="servicios"><button type="button" data-nombre="Servicio técnico" aria-label="Servicio técnico" aria-expanded="false" data-dibujo="llave" data-unidad="servicio" data-modulos="Órdenes de servicio|Seriales e IMEI|Garantías|Cotizaciones|Citas|Comisiones" data-impuestos="IVA" data-claves="OrdenesServicio Series Garantias Cotizaciones Citas Comisiones OrdenTrabajo ControlSerialImei GarantiaPostVenta CotizacionPrevia AgendaCitas InsumosPorServicio VentaPorServicio ComisionPorEmpleado TarifaPorHora Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#llave"/></svg><span><b>Servicio técnico</b></span></button></li>
+        <li class="puesto fam-mayoristas" data-f="mayoristas"><button type="button" data-nombre="Distribuidor mayorista de bebidas" aria-label="Distribuidor mayorista de bebidas" aria-expanded="false" data-dibujo="gaseosas" data-unidad="caja" data-modulos="Preventa por rutas|Envases por cliente|Listas de precios|Fiado y cartera|Cotizaciones|Domicilios|Lotes y vencimientos|Comisiones|Combos|Despachos" data-impuestos="IVA|Impuesto a los licores" data-claves="Pedidos Envases ListasPrecios Cartera Cotizaciones Domicilios Lotes Comisiones Combos Despachos VentaMayorista VentaACredito CarteraClientes CotizacionPrevia VentaConDomicilio ControlLotes ControlVencimiento ImpuestoLicores VentaConCombos CatalogoConCodigoBarras ComisionPorEmpleado Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#gaseosas"/></svg><span><b>Bebidas al por mayor</b></span></button></li>
+        <li class="puesto fam-mayoristas" data-f="mayoristas"><button type="button" data-nombre="Distribuidor mayorista de supermercados" aria-label="Distribuidor mayorista de supermercados" aria-expanded="false" data-dibujo="cajas" data-unidad="bulto" data-modulos="Preventa por rutas|Listas de precios|Fiado y cartera|Cotizaciones|Domicilios|Lotes y vencimientos|Comisiones|Combos|Despachos" data-impuestos="IVA" data-claves="Pedidos ListasPrecios Cartera Cotizaciones Domicilios Lotes Comisiones Combos Despachos VentaMayorista VentaACredito CarteraClientes CotizacionPrevia VentaConDomicilio ControlLotes ControlVencimiento VentaPorPeso VentaConCombos CatalogoConCodigoBarras ComisionPorEmpleado Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#cajas"/></svg><span><b>Víveres al por mayor</b></span></button></li>
+        <li class="puesto fam-mayoristas" data-f="mayoristas"><button type="button" data-nombre="Distribuidor mayorista de materiales" aria-label="Distribuidor mayorista de materiales" aria-expanded="false" data-dibujo="ladrillos" data-unidad="unidad" data-modulos="Preventa por rutas|Listas de precios|Fiado y cartera|Cotizaciones|Domicilios|Comisiones|Referencias y aplicaciones|Despachos|Alquiler de equipos|Combos" data-impuestos="IVA" data-claves="Pedidos ListasPrecios Cartera Cotizaciones Domicilios Comisiones Referencias Despachos Alquileres Combos VentaMayorista VentaACredito CarteraClientes CotizacionPrevia VentaConDomicilio VentaFraccionada VentaPorPeso CatalogoConCodigoBarras ComisionPorEmpleado VentaConCombos Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#ladrillos"/></svg><span><b>Materiales al por mayor</b></span></button></li>
+        <li class="puesto fam-hospedajes" data-f="hospedajes"><button type="button" data-nombre="Hotel, hostal o motel" aria-label="Hotel, hostal o motel" aria-expanded="false" data-dibujo="campana" data-unidad="noche" data-modulos="Habitaciones|Reservas|Mesas|Comandas|Recetas|Domicilios|Fiado y cartera|Cotizaciones|Puntos de fidelización" data-impuestos="IVA|Impuesto al consumo|Impuesto a los licores" data-claves="Habitaciones Reservas Mesas Comandas Recetas Domicilios Cartera Cotizaciones Fidelizacion ReservaHospedaje VentaPorHabitacion TarifaPorNoche VentaConMesas VentaConComanda RecetaEscandallo VentaACredito CarteraClientes CotizacionPrevia PropinaSugerida ImpuestoConsumoRestaurante TarifaPorHora ImpuestoLicores VentaConDomicilio Mercancia"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#campana"/></svg><span><b>Hotel</b></span></button></li>
+      </ul>
+      <p class="no-esta">¿No ves el tuyo? <a href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20no%20encontr%C3%A9%20mi%20negocio%20en%20la%20lista" rel="noopener">Escríbenos</a> y te decimos cuál perfil se le parece más.</p>
+    </section>
+
+    <section class="dentro" id="dentro" aria-labelledby="t-dentro">
+      <div class="cabeza">
+        <h2 id="t-dentro">Por dentro es así de completo</h2>
+        <p>Diez grupos de módulos. Lo que ves en tu pantalla depende de tu tipo de negocio y de lo que agregues a tu plan.</p>
+      </div>
+      <div class="equipo">
+        <div class="equipo-marco">
+          <div class="equipo-lado" id="equipo-lado" role="tablist" aria-label="Grupos de módulos" aria-orientation="vertical"></div>
+          <div class="equipo-pantalla">
+            <p class="equipo-barra" id="equipo-barra" aria-live="polite" hidden></p>
+          <section class="grupo" id="grupo-0" aria-labelledby="g-0">
+            <h3 id="g-0">Vender</h3>
+            <ul>
               <li>Punto de venta con búsqueda mientras escribes</li>
-              <li>Venta por peso con balanza y por presentación</li>
-              <li>Cotizaciones y apartados</li>
-              <li>Listas de precios, promociones y combos</li>
-              <li>Domicilios y entregas programadas</li>
-              <li>Empeños y compraventa</li>
+              <li data-usa="VentaPorPeso VentaFraccionada">Venta por peso con balanza y por presentación</li>
+              <li data-usa="Cotizaciones Apartados CotizacionPrevia VentaConApartado">Cotizaciones y apartados</li>
+              <li data-usa="ListasPrecios Combos VentaConCombos">Listas de precios, promociones y combos</li>
+              <li data-usa="Domicilios VentaConDomicilio">Domicilios y entregas programadas</li>
+              <li data-usa="Empenos Compraventa PrestamoConGarantia CompraDeUsados">Empeños y compraventa</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Cobrar y caja</h3>
-            <ul class="lista">
+          </section>
+          <section class="grupo" id="grupo-1" aria-labelledby="g-1">
+            <h3 id="g-1">Cobrar y caja</h3>
+            <ul>
               <li>Apertura, arqueo y cierre de caja</li>
               <li>Pagos mixtos</li>
               <li>Redondeo del efectivo siempre a favor del cliente</li>
-              <li>Fiado y cartera con recordatorios por WhatsApp</li>
-              <li>Bonos, vales y crédito por cuotas</li>
-              <li>Recaudos de terceros</li>
+              <li data-usa="Cartera CarteraClientes">Fiado y cartera con recordatorios por WhatsApp</li>
+              <li data-usa="Bonos VentaACredito">Bonos, vales y crédito por cuotas</li>
+              <li data-usa="Recaudos">Recaudos de terceros</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Inventario y compras</h3>
-            <ul class="lista">
-              <li>Inventario con lotes y vencimientos</li>
-              <li>Tallas y colores</li>
+          </section>
+          <section class="grupo" id="grupo-2" aria-labelledby="g-2">
+            <h3 id="g-2">Inventario y compras</h3>
+            <ul>
+              <li data-usa="Lotes ControlLotes ControlVencimiento">Inventario con lotes y vencimientos</li>
+              <li data-usa="Variantes VariantesTallaColor">Tallas y colores</li>
               <li>Compras con alerta si se te baja el margen</li>
               <li>Pedido sugerido por proveedor</li>
-              <li>Bajas y toma física con conteo ciego</li>
-              <li>Catálogo inicial con más de 9.800 productos con código de barras</li>
+              <li data-usa="Mercancia">Bajas y toma física con conteo ciego</li>
+              <li data-usa="CatalogoConCodigoBarras">Catálogo inicial con más de 9.800 productos con código de barras</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Clientes</h3>
-            <ul class="lista">
+          </section>
+          <section class="grupo" id="grupo-3" aria-labelledby="g-3">
+            <h3 id="g-3">Clientes</h3>
+            <ul>
               <li>Clientes y proveedores</li>
-              <li>Puntos de fidelización</li>
-              <li>Membresías y pensiones</li>
-              <li>Historial clínico y fórmula médica donde aplica</li>
+              <li data-usa="Fidelizacion">Puntos de fidelización</li>
+              <li data-usa="Membresias">Membresías y pensiones</li>
+              <li data-usa="HistorialClinico FormulaMedica HistorialClinicoCliente FormulaMedicaRequerida">Historial clínico y fórmula médica donde aplica</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Restaurantes y bares</h3>
-            <ul class="lista">
-              <li>Mesas con estado y precuenta</li>
-              <li>Comandas a cocina y barra</li>
-              <li>Recetas con costo y ganancia</li>
-              <li>Propinas por mesero y hora feliz</li>
-              <li>Tiempo de mesa para billar y juegos</li>
+          </section>
+          <section class="grupo" id="grupo-4" aria-labelledby="g-4">
+            <h3 id="g-4">Restaurantes y bares</h3>
+            <ul>
+              <li data-usa="Mesas VentaConMesas">Mesas con estado y precuenta</li>
+              <li data-usa="Comandas VentaConComanda">Comandas a cocina y barra</li>
+              <li data-usa="Recetas RecetaEscandallo">Recetas con costo y ganancia</li>
+              <li data-usa="PropinaSugerida">Propinas por mesero y hora feliz</li>
+              <li data-usa="VentaPorTiempo">Tiempo de mesa para billar y juegos</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Servicios</h3>
-            <ul class="lista">
-              <li>Citas y agenda</li>
-              <li>Órdenes de servicio técnico</li>
-              <li>Comisiones por empleado</li>
-              <li>Insumos por servicio y paquetes</li>
-              <li>Consentimientos</li>
-              <li>Mezclas de pintura</li>
+          </section>
+          <section class="grupo" id="grupo-5" aria-labelledby="g-5">
+            <h3 id="g-5">Servicios</h3>
+            <ul>
+              <li data-usa="Citas AgendaCitas">Citas y agenda</li>
+              <li data-usa="OrdenesServicio OrdenTrabajo">Órdenes de servicio técnico</li>
+              <li data-usa="Comisiones ComisionPorEmpleado">Comisiones por empleado</li>
+              <li data-usa="InsumosPorServicio">Insumos por servicio y paquetes</li>
+              <li data-usa="Consentimientos">Consentimientos</li>
+              <li data-usa="Tintometria MezclaTintometrica">Mezclas de pintura</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Hospedaje y parqueadero</h3>
-            <ul class="lista">
-              <li>Habitaciones, reservas y recepción</li>
-              <li>Tarifas por rato, noche y temporada</li>
-              <li>Registro de huéspedes con archivos TRA y SIRE</li>
-              <li>Parqueadero por tiempo</li>
+          </section>
+          <section class="grupo" id="grupo-6" aria-labelledby="g-6">
+            <h3 id="g-6">Hospedaje y parqueadero</h3>
+            <ul>
+              <li data-usa="Habitaciones Reservas ReservaHospedaje">Habitaciones, reservas y recepción</li>
+              <li data-usa="Habitaciones TarifaPorNoche">Tarifas por rato, noche y temporada</li>
+              <li data-usa="Habitaciones">Registro de huéspedes con archivos TRA y SIRE</li>
+              <li data-usa="Parqueadero ControlParqueo">Parqueadero por tiempo</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Mayoristas</h3>
-            <ul class="lista">
-              <li>Preventa por rutas</li>
-              <li>Alistamiento, planilla y liquidación</li>
-              <li>Envases por cliente</li>
-              <li>Plazos y edades de cartera</li>
+          </section>
+          <section class="grupo" id="grupo-7" aria-labelledby="g-7">
+            <h3 id="g-7">Mayoristas</h3>
+            <ul>
+              <li data-usa="Pedidos">Preventa por rutas</li>
+              <li data-usa="Pedidos Despachos">Alistamiento, planilla y liquidación</li>
+              <li data-usa="Envases">Envases por cliente</li>
+              <li data-usa="Cartera CarteraClientes">Plazos y edades de cartera</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Números</h3>
-            <ul class="lista">
+          </section>
+          <section class="grupo" id="grupo-8" aria-labelledby="g-8">
+            <h3 id="g-8">Números</h3>
+            <ul>
               <li>Reportes y ganancias día por día</li>
               <li>Contabilidad</li>
               <li>Metas del día, la semana y el mes</li>
               <li>Reportes en PDF por WhatsApp o correo</li>
             </ul>
-          </article>
-          <article class="tarjeta">
-            <h3>Administrar</h3>
-            <ul class="lista">
+          </section>
+          <section class="grupo" id="grupo-9" aria-labelledby="g-9">
+            <h3 id="g-9">Administrar</h3>
+            <ul>
               <li>Usuarios, cargos y permisos</li>
               <li>Registros de todo lo delicado</li>
               <li>Impresoras, balanzas, lectores y cajón</li>
               <li>Verificación del sistema</li>
               <li>Diseño de pantalla a tu gusto</li>
             </ul>
-          </article>
+          </section>
+          </div>
         </div>
+        <div class="pie-monitor" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section class="seccion seccion-alterna" id="ediciones" aria-labelledby="titulo-ediciones">
-      <div class="contenedor">
-        <h2 id="titulo-ediciones">Ediciones</h2>
-        <p class="intro">Todas traen el perfil completo de tu tipo de negocio. Las ediciones Pro y Plus suman los módulos premium.</p>
-        <div class="ediciones">
-          <article class="edicion">
-            <h3>Básica</h3>
-            <p class="para">Para empezar a vender con orden.</p>
-            <p class="precio"><span class="marcador">&lt;precio por definir&gt;</span></p>
-            <ul class="lista">
-              <li>Todos los módulos de tu tipo de negocio</li>
-              <li>Caja, inventario, clientes y reportes</li>
-              <li>Funciona sin internet</li>
-              <li>Actualizaciones firmadas por HG Technology</li>
+    <section class="razones" id="razones" aria-labelledby="t-razones">
+      <div class="cabeza">
+        <h2 id="t-razones">Un ojo en la caja cuando tú no estás</h2>
+        <p>Caja con arqueo, autorización de un cargo superior para descuentos, anulaciones y devoluciones, y una bitácora que delata si alguien la alteró.</p>
+      </div>
+      <div class="demos">
+        <article class="demo demo-bitacora" id="demo-bitacora" aria-labelledby="t-bitacora">
+          <div class="demo-persona" id="vigila" aria-hidden="true"></div>
+          <h3 id="t-bitacora">Intenta esconder algo</h3>
+          <ol class="libro" aria-label="Bitácora de ejemplo">
+            <li><span>12</span>Apertura de caja</li>
+            <li><span>13</span>Anulación autorizada</li>
+            <li id="reg14"><span>14</span><b id="reg14-texto">Descuadre de $&nbsp;2.000</b></li>
+            <li><span>15</span>Cierre de caja</li>
+          </ol>
+          <p class="demo-aviso" id="aviso-bitacora" role="status">Este es un ejemplo de los registros que deja un día.</p>
+          <button class="boton oscuro solo-js" id="alterar" type="button">Borrarlo a escondidas</button>
+        </article>
+        <article class="demo demo-asistente" aria-labelledby="t-asistente">
+          <h3 id="t-asistente">Pregúntale a tu negocio</h3>
+          <p>Un asistente que responde con tus propios números. Funciona en tu equipo, sin internet. Se agrega a tu plan.</p>
+          <div class="charla" id="charla" aria-live="polite"><p class="tu">¿Cómo va el negocio hoy?</p><p class="hg">Hoy llevas 46 ventas por $&nbsp;1.284.500.</p></div>
+          <div class="preguntar solo-js">
+            <button type="button" data-r="Hoy llevas 46 ventas por $&nbsp;1.284.500.">¿Cómo va el negocio hoy?</button>
+            <button type="button" data-r="Este mes llevas $&nbsp;3.920.000 de ganancia.">¿Cuánto gané este mes?</button>
+          </div>
+          <p class="menuda">Respuestas de ejemplo.</p>
+        </article>
+      </div>
+      <ul class="ademas">
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#recibo"/></svg><h3>Hecho para Colombia</h3><p>IVA, impuesto al consumo, saludables y bolsa plástica. La factura sale con su QR y va en PDF por WhatsApp o correo. La electrónica queda lista para conectar con tu proveedor.</p></li>
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#tablet"/></svg><h3>Más pantallas</h3><p>Una para tu cliente y otra para la cocina, aparte o en una tablet por la misma red del negocio.</p></li>
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#balanza"/></svg><h3>Con los equipos que tienes</h3><p>Impresoras de tiquetes comunes, balanzas CAS, Dibal, Mettler, Systel y genéricas, y lectores de código de barras.</p></li>
+        <li><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#habla"/></svg><h3>Habla claro</h3><p>«Producto guardado», «Caja cerrada». Mensajes cortos y nada de códigos raros en la pantalla.</p></li>
+      </ul>
+    </section>
+
+    <section class="precios" id="precios" aria-labelledby="t-precios">
+      <div class="cabeza">
+        <h2 id="t-precios">Un solo programa. Tú eliges cada cuánto pagas</h2>
+        <p>Siempre es el mismo HGprok, completo para tu tipo de negocio. Entre más meses pagas juntos, menos te sale cada uno.</p>
+      </div>
+      <div class="caja-precios">
+        <fieldset class="plazos">
+          <legend>Lo que te sale cada mes, si pagas</legend>
+          <label class="plazo plazo-1"><input type="radio" name="plazo" value="1" id="plazo-1" checked><span class="mes">$&nbsp;150.000</span><span class="barra-mes"></span><b>1 mes</b></label>
+          <label class="plazo plazo-3"><input type="radio" name="plazo" value="3" id="plazo-3"><span class="mes">$&nbsp;142.500</span><span class="barra-mes"></span><b>3 meses</b></label>
+          <label class="plazo plazo-6"><input type="radio" name="plazo" value="6" id="plazo-6"><span class="mes">$&nbsp;132.000</span><span class="barra-mes"></span><b>6 meses</b></label>
+          <label class="plazo plazo-9"><input type="radio" name="plazo" value="9" id="plazo-9"><span class="mes">$&nbsp;124.500</span><span class="barra-mes"></span><b>9 meses</b></label>
+          <label class="plazo plazo-12"><input type="radio" name="plazo" value="12" id="plazo-12"><span class="mes">$&nbsp;112.500</span><span class="barra-mes"></span><b>12 meses</b></label>
+        </fieldset>
+        <div class="cobro" aria-live="polite">
+          <div class="abono abono-1">
+            <p class="cada-cuanto">Cada mes</p>
+            <p class="valor">$&nbsp;150.000 <small>COP</small></p>
+            <p class="al-mes">Pagas mes a mes y renuevas cuando quieras.</p>
+            <p class="ahorro sin">Es el plan para empezar.</p>
+            <a class="boton wa" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20me%20interesa%20HGprok%20con%20el%20plan%20mensual%20%28%24150.000%29" rel="noopener">Quiero el mensual</a>
+          </div>
+          <div class="abono abono-3">
+            <p class="cada-cuanto">Cada 3 meses</p>
+            <p class="valor">$&nbsp;427.500 <small>COP</small></p>
+            <p class="al-mes">Un solo pago. Equivale a <strong>$&nbsp;142.500 al mes</strong>.</p>
+            <p class="ahorro">Te ahorras $&nbsp;22.500 frente a pagar cada mes.</p>
+            <a class="boton wa" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20me%20interesa%20HGprok%20con%20el%20plan%20de%203%20meses%20%28%24427.500%29" rel="noopener">Quiero el de 3 meses</a>
+          </div>
+          <div class="abono abono-6">
+            <p class="cada-cuanto">Cada 6 meses</p>
+            <p class="valor">$&nbsp;792.000 <small>COP</small></p>
+            <p class="al-mes">Un solo pago. Equivale a <strong>$&nbsp;132.000 al mes</strong>.</p>
+            <p class="ahorro">Te ahorras $&nbsp;108.000 frente a pagar cada mes.</p>
+            <a class="boton wa" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20me%20interesa%20HGprok%20con%20el%20plan%20de%206%20meses%20%28%24792.000%29" rel="noopener">Quiero el de 6 meses</a>
+          </div>
+          <div class="abono abono-9">
+            <p class="cada-cuanto">Cada 9 meses</p>
+            <p class="valor">$&nbsp;1.120.500 <small>COP</small></p>
+            <p class="al-mes">Un solo pago. Equivale a <strong>$&nbsp;124.500 al mes</strong>.</p>
+            <p class="ahorro">Te ahorras $&nbsp;229.500 frente a pagar cada mes.</p>
+            <a class="boton wa" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20me%20interesa%20HGprok%20con%20el%20plan%20de%209%20meses%20%28%241.120.500%29" rel="noopener">Quiero el de 9 meses</a>
+          </div>
+          <div class="abono abono-12">
+            <p class="cada-cuanto">Cada 12 meses</p>
+            <p class="valor">$&nbsp;1.350.000 <small>COP</small></p>
+            <p class="al-mes">Un solo pago. Equivale a <strong>$&nbsp;112.500 al mes</strong>.</p>
+            <p class="ahorro">Te ahorras $&nbsp;450.000 frente a pagar cada mes.</p>
+            <a class="boton wa" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20me%20interesa%20HGprok%20con%20el%20plan%20anual%20%28%241.350.000%29" rel="noopener">Quiero el anual</a>
+          </div>
+          <ul class="trae"><li>Todos los módulos de tu tipo de negocio</li><li>Caja, inventario, clientes y reportes</li><li>Funciona sin internet</li><li>Actualizaciones firmadas por HG Technology</li></ul>
+        </div>
+      </div>
+      <div class="aparte">
+        <div class="vitalicio">
+          <h3>¿Prefieres pagar una sola vez?</h3>
+          <p class="valor">$&nbsp;3.500.000 <small>COP</small></p>
+          <p><strong>Plan vitalicio, con cupos limitados.</strong> Cubre la versión del producto mientras esté operativo. La nube, el chat con IA y el soporte extendido se cotizan aparte.</p>
+          <a class="boton borde" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20me%20interesa%20el%20plan%20vitalicio%20de%20HGprok%20%28%243.500.000%29" rel="noopener">Pregunta si hay cupo</a>
+        </div>
+        <div class="agregados">
+          <h3>Agrega solo lo que necesites</h3>
+          <dl>
+            <div><dt>Nube y respaldos</dt><dd><strong>$&nbsp;250.000</strong> de configuración, una sola vez, más <strong>$&nbsp;20.000 al mes</strong> hasta 5&nbsp;GB. Cada GB adicional: <span class="marcador">&lt;costo al mes&gt;</span></dd></div>
+            <div><dt>Chat con IA</dt><dd>Se cotiza aparte.</dd></div>
+            <div><dt>Soporte extendido</dt><dd>Se cotiza aparte.</dd></div>
+            <div><dt>Varias cajas</dt><dd><span class="marcador">&lt;precio por definir&gt;</span></dd></div>
+            <div><dt>Facturación electrónica</dt><dd>Lista para conectar con tu proveedor. <span class="marcador">&lt;precio por definir&gt;</span></dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="nota-precios">Precios en pesos colombianos. <span class="marcador">&lt;precios en revisión por el equipo&gt;</span> <span class="marcador">&lt;IVA incluido o no&gt;</span></p>
+    </section>
+
+    <section class="videos" id="videos" aria-labelledby="t-videos">
+      <div class="cabeza">
+        <h2 id="t-videos">Míralo funcionando</h2>
+        <p>Cuatro videos cortos, con subtítulos y pantallas reales del POS.</p>
+      </div>
+      <ul class="cartelera" id="cartelera">
+        <li class="cartel abierto" data-c="1">
+          <button class="cartel-abrir" type="button" aria-expanded="true"><span>Un POS para cada negocio</span></button>
+          <div class="cartel-cuerpo">
+            <div class="afiche afiche-1" aria-hidden="true"><svg><use href="img/dibujos.svg#pan"/></svg><svg><use href="img/dibujos.svg#martillo"/></svg><svg><use href="img/dibujos.svg#jarabe"/></svg><svg><use href="img/dibujos.svg#corte"/></svg><svg><use href="img/dibujos.svg#camiseta"/></svg><svg><use href="img/dibujos.svg#jugo"/></svg></div>
+            <div class="cartel-pie"><p>Los 40 tipos de negocio, por familia.</p><a class="ver" href="https://www.youtube.com/watch?v=VIDEO_1" rel="noopener">Ver, 1:33</a></div>
+          </div>
+        </li>
+        <li class="cartel" data-c="2">
+          <button class="cartel-abrir" type="button" aria-expanded="false"><span>Lo que nos hace diferentes</span></button>
+          <div class="cartel-cuerpo">
+            <div class="afiche afiche-2" aria-hidden="true"><svg viewBox="0 0 120 90"><use href="img/dibujos.svg#router"/></svg><b>sin internet, sigues</b></div>
+            <div class="cartel-pie"><p>Asistente, factura con QR, pantallas, nube y seguridad.</p><a class="ver" href="https://www.youtube.com/watch?v=VIDEO_2" rel="noopener">Ver, 1:35</a></div>
+          </div>
+        </li>
+        <li class="cartel" data-c="3">
+          <button class="cartel-abrir" type="button" aria-expanded="false"><span>Todo lo que hace HGprok</span></button>
+          <div class="cartel-cuerpo">
+            <div class="afiche afiche-3" aria-hidden="true"><b>vender</b><b>cobrar</b><b>inventario</b><b>clientes</b><b>mesas</b><b>citas</b><b>números</b></div>
+            <div class="cartel-pie"><p>Los módulos por grupos, con capturas del POS.</p><a class="ver" href="https://www.youtube.com/watch?v=VIDEO_3" rel="noopener">Ver, 1:38</a></div>
+          </div>
+        </li>
+        <li class="cartel" data-c="4">
+          <button class="cartel-abrir" type="button" aria-expanded="false"><span>Todo en 53 segundos</span></button>
+          <div class="cartel-cuerpo">
+            <div class="afiche afiche-4" aria-hidden="true"><b>53</b></div>
+            <div class="cartel-pie"><p>El resumen de los tres, para el que va de afán.</p><a class="ver" href="https://www.youtube.com/watch?v=VIDEO_4" rel="noopener">Ver, 0:53</a></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="nosotros" id="nosotros" aria-labelledby="t-nosotros">
+      <div class="cabeza">
+        <h2 id="t-nosotros">Cinco estudiantes detrás del mostrador</h2>
+        <p>Estudiamos Ingeniería de Sistemas en Tunja y hacemos HGprok de principio a fin: el punto de venta, las licencias, el panel de soporte y esta página. Si nos escribes, hablas con quienes lo construyen.</p>
+      </div>
+      <div class="perchero">
+        <ul class="carnes" id="carnes">
+        <li class="carne carne-0">
+          <div class="cinta" aria-hidden="true"></div>
+          <div class="plastico">
+            <p class="carne-hg">HG Technology</p>
+            <div class="carne-foto"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#panel"/></svg></div>
+            <h3>Doncan</h3>
+            <p class="carne-hace"><strong>Panel de Control</strong> Sigue las instalaciones y el soporte.</p>
+            <p class="carne-estudia">Ingeniería de Sistemas</p>
+          </div>
+        </li>
+        <li class="carne carne-1">
+          <div class="cinta" aria-hidden="true"></div>
+          <div class="plastico">
+            <p class="carne-hg">HG Technology</p>
+            <div class="carne-foto"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#tablet"/></svg></div>
+            <h3>Hander</h3>
+            <p class="carne-hace"><strong>Punto de venta</strong> El programa del mostrador y los videos.</p>
+            <p class="carne-estudia">Ingeniería de Sistemas</p>
+          </div>
+        </li>
+        <li class="carne carne-2">
+          <div class="cinta" aria-hidden="true"></div>
+          <div class="plastico">
+            <p class="carne-hg">HG Technology</p>
+            <div class="carne-foto"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#licencia"/></svg></div>
+            <h3>Isa</h3>
+            <p class="carne-hace"><strong>Gestor de Licencias</strong> Activa HGprok en tu negocio.</p>
+            <p class="carne-estudia">Ingeniería de Sistemas</p>
+          </div>
+        </li>
+        <li class="carne carne-3">
+          <div class="cinta" aria-hidden="true"></div>
+          <div class="plastico">
+            <p class="carne-hg">HG Technology</p>
+            <div class="carne-foto"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#llavero"/></svg></div>
+            <h3>Jhoel</h3>
+            <p class="carne-hace"><strong>Gestor de Licencias</strong> Activa HGprok en tu negocio.</p>
+            <p class="carne-estudia">Ingeniería de Sistemas</p>
+          </div>
+        </li>
+        <li class="carne carne-4">
+          <div class="cinta" aria-hidden="true"></div>
+          <div class="plastico">
+            <p class="carne-hg">HG Technology</p>
+            <div class="carne-foto"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="img/dibujos.svg#pagina"/></svg></div>
+            <h3>Maikol</h3>
+            <p class="carne-hace"><strong>Panel de Control y web</strong> Sigue el soporte y hace esta página.</p>
+            <p class="carne-estudia">Ingeniería de Sistemas</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+
+      <div class="boyaca">
+        <div class="boyaca-texto">
+          <h3>De Boyacá al Llano, donde tenemos gente</h3>
+          <p>Estudiamos en Tunja, pero no todos somos de ahí. Por eso también damos soporte en Ráquira, Paz de Ariporo y Tame.</p>
+          <label class="municipio solo-js"><span>¿Dónde queda tu negocio?</span><input id="municipio" type="text" list="municipios" maxlength="30" placeholder="Tu municipio" autocomplete="off" spellcheck="false"></label>
+          <datalist id="municipios"><option value="Almeida"><option value="Aquitania"><option value="Arcabuco"><option value="Belén"><option value="Berbeo"><option value="Betéitiva"><option value="Boavita"><option value="Boyacá"><option value="Briceño"><option value="Buenavista"><option value="Busbanzá"><option value="Caldas"><option value="Campohermoso"><option value="Cerinza"><option value="Chinavita"><option value="Chiquinquirá"><option value="Chíquiza"><option value="Chiscas"><option value="Chita"><option value="Chitaraque"><option value="Chivatá"><option value="Chivor"><option value="Ciénega"><option value="Cómbita"><option value="Coper"><option value="Corrales"><option value="Covarachía"><option value="Cubará"><option value="Cucaita"><option value="Cuítiva"><option value="Duitama"><option value="El Cocuy"><option value="El Espino"><option value="Firavitoba"><option value="Floresta"><option value="Gachantivá"><option value="Gámeza"><option value="Garagoa"><option value="Guacamayas"><option value="Guateque"><option value="Guayatá"><option value="Güicán de la Sierra"><option value="Iza"><option value="Jenesano"><option value="Jericó"><option value="La Capilla"><option value="La Uvita"><option value="La Victoria"><option value="Labranzagrande"><option value="Macanal"><option value="Maripí"><option value="Miraflores"><option value="Mongua"><option value="Monguí"><option value="Moniquirá"><option value="Motavita"><option value="Muzo"><option value="Nobsa"><option value="Nuevo Colón"><option value="Oicatá"><option value="Otanche"><option value="Pachavita"><option value="Páez"><option value="Paipa"><option value="Pajarito"><option value="Panqueba"><option value="Pauna"><option value="Paya"><option value="Paz de Ariporo"><option value="Paz de Río"><option value="Pesca"><option value="Pisba"><option value="Puerto Boyacá"><option value="Quípama"><option value="Ramiriquí"><option value="Ráquira"><option value="Rondón"><option value="Saboyá"><option value="Sáchica"><option value="Samacá"><option value="San Eduardo"><option value="San José de Pare"><option value="San Luis de Gaceno"><option value="San Mateo"><option value="San Miguel de Sema"><option value="San Pablo de Borbur"><option value="Santa María"><option value="Santa Rosa de Viterbo"><option value="Santa Sofía"><option value="Santana"><option value="Sativanorte"><option value="Sativasur"><option value="Siachoque"><option value="Soatá"><option value="Socha"><option value="Socotá"><option value="Sogamoso"><option value="Somondoco"><option value="Sora"><option value="Soracá"><option value="Sotaquirá"><option value="Susacón"><option value="Sutamarchán"><option value="Sutatenza"><option value="Tasco"><option value="Tenza"><option value="Tibaná"><option value="Tibasosa"><option value="Tinjacá"><option value="Tipacoque"><option value="Toca"><option value="Togüí"><option value="Tópaga"><option value="Tota"><option value="Tunja"><option value="Tununguá"><option value="Turmequé"><option value="Tuta"><option value="Tutazá"><option value="Úmbita"><option value="Ventaquemada"><option value="Villa de Leyva"><option value="Viracachá"><option value="Zetaquira"><option value="Tame"></datalist>
+          <p class="respuesta" id="respuesta" aria-live="polite">¿Estás en otra parte? Escríbenos y te decimos qué podemos hacer.</p>
+          <a class="boton oscuro" id="enviar3" href="https://wa.me/&lt;numero&gt;?text=Hola%2C%20quiero%20saber%20si%20dan%20soporte%20en%20mi%20municipio" rel="noopener">Pregunta por tu municipio</a>
+        </div>
+        <div class="letrero-via">
+          <div class="via">
+            <ul class="via-destinos" id="via-destinos">
+              <li><b>Tunja</b> <span>Boyacá</span></li>
+              <li><b>Ráquira</b> <span>Boyacá</span></li>
+              <li><b>Paz de Ariporo</b> <span>Casanare</span></li>
+              <li><b>Tame</b> <span>Arauca</span></li>
             </ul>
-            <a class="boton boton-claro" href="https://wa.me/<numero>?text=Hola%2C%20quiero%20saber%20de%20la%20edici%C3%B3n%20B%C3%A1sica%20de%20HGprok" rel="noopener">Pregunta por la Básica</a>
-          </article>
-          <article class="edicion edicion-destacada">
-            <span class="etiqueta">Premium</span>
-            <h3>Pro</h3>
-            <p class="para">Para el negocio que quiere más ayuda.</p>
-            <p class="precio"><span class="marcador">&lt;precio por definir&gt;</span></p>
-            <ul class="lista">
-              <li>Todo lo de la Básica</li>
-              <li>Asistente que responde con tus números</li>
-              <li>Copias cifradas de tu base en la nube</li>
-              <li>Facturación electrónica lista para conectar con tu proveedor</li>
-            </ul>
-            <a class="boton boton-whatsapp" href="https://wa.me/<numero>?text=Hola%2C%20quiero%20saber%20de%20la%20edici%C3%B3n%20Pro%20de%20HGprok" rel="noopener">Pregunta por la Pro</a>
-          </article>
-          <article class="edicion">
-            <h3>Plus</h3>
-            <p class="para">Para el negocio con varias cajas.</p>
-            <p class="precio"><span class="marcador">&lt;precio por definir&gt;</span></p>
-            <ul class="lista">
-              <li>Todo lo de la Pro</li>
-              <li>Varias cajas trabajando sobre la misma base</li>
-              <li>Todos los módulos premium</li>
-            </ul>
-            <a class="boton boton-claro" href="https://wa.me/<numero>?text=Hola%2C%20quiero%20saber%20de%20la%20edici%C3%B3n%20Plus%20de%20HGprok" rel="noopener">Pregunta por la Plus</a>
-          </article>
+            <div class="via-uno" id="via-uno" hidden>
+              <p class="via-dep" id="via-dep">Boyacá</p>
+              <p class="via-lugar" id="via-lugar">Tunja</p>
+              <p class="via-lista" id="via-lista"></p>
+            </div>
+          </div>
         </div>
+        <svg class="paisaje" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path d="M0 210 150 120l90 50 170-130 150 120 130-70 190 110 150-90 170 100 160-80 240 130v200H0z" fill="#9CC3CF"/>
+          <path d="m410 40-62 48 30-6 22 14 26-18 40 12zM1030 120l-46 28 28-3 18 9 20-12 34 5z" fill="#F4FAFC"/>
+          <path d="M0 260c200-80 380-60 560-20s360 20 520-20 360-50 520 10v190H0z" fill="#7FB07A"/>
+          <path d="M150 226c70-14 130-14 190-8l-30 60c-70-6-130 0-190 14zM720 252c70 2 140-4 200-14l40 52c-80 14-170 16-250 8zM1180 206c60-10 130-14 200-10l20 56c-70-6-140-2-200 8z" fill="#C9C35A"/>
+          <path d="M340 218c70 4 140 12 200 24l-16 52c-70-14-140-18-214-16zM920 238c80-16 170-28 260-32l20 54c-90 6-160 18-240 30z" fill="#5E9A5C"/>
+          <path d="M0 320c260-70 520-50 800-20s560 0 800-40v160H0z" fill="#4F8A4E"/>
+          <g><path d="M1010 262h84v44h-84z" fill="#fff"/><path d="M1070 262h24v44h-24z" fill="#DDE3E6"/><path d="m996 264 24-30h64l24 30z" fill="#C8553A"/><path d="m1084 234 24 30h-30z" fill="#9E3D27"/><path d="M1024 276h14v30h-14z" fill="#2F7D4F"/><path d="M1050 276h14v13h-14z" fill="#2B5B7A"/></g>
+          <g id="frailejon" transform="translate(0 -14)"><path d="M700 352h16v52h-16z" fill="#7B6440"/><path d="M708 356c-34 2-52-10-58-24 22-2 44 6 58 24zm0 0c34 2 52-10 58-24-22-2-44 6-58 24zm0 0c-30-10-42-28-42-44 20 6 36 22 42 44zm0 0c30-10 42-28 42-44-20 6-36 22-42 44zm0 0c-12-18-12-40 0-56 12 16 12 38 0 56z" fill="#B9CF9A" stroke="#7F9C66" stroke-width="2"/><circle cx="696" cy="300" r="7" fill="#F5C53B"/><circle cx="722" cy="296" r="7" fill="#F5C53B"/></g>
+          <use href="#frailejon" x="120" y="14"/><use href="#frailejon" x="-90" y="26"/>
+          <path d="M0 392c300-40 700-30 1000-14s420 6 600-12v60H0z" fill="#3E7641"/>
+        </svg>
+        <div class="paisano" id="paisano" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section class="seccion" id="videos" aria-labelledby="titulo-videos">
-      <div class="contenedor">
-        <h2 id="titulo-videos">Míralo en video</h2>
-        <p class="intro">Cuatro videos cortos, con subtítulos, para que lo veas desde el celular.</p>
-        <div class="videos">
-          <!-- Cambia VIDEO_1..VIDEO_4 por el enlace de cada video cuando estén en YouTube. -->
-          <a class="video" href="https://www.youtube.com/watch?v=VIDEO_1" rel="noopener">
-            <span class="pantalla"><span class="reproducir"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg></span><span class="duracion">1:33</span></span>
-            <span class="pie"><strong>Un POS para cada negocio</strong><span>Los 40 tipos de negocio por categoría.</span></span>
-          </a>
-          <a class="video" href="https://www.youtube.com/watch?v=VIDEO_2" rel="noopener">
-            <span class="pantalla"><span class="reproducir"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg></span><span class="duracion">1:35</span></span>
-            <span class="pie"><strong>Lo que nos hace diferentes</strong><span>Asistente, factura con QR, nube y más.</span></span>
-          </a>
-          <a class="video" href="https://www.youtube.com/watch?v=VIDEO_3" rel="noopener">
-            <span class="pantalla"><span class="reproducir"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg></span><span class="duracion">1:38</span></span>
-            <span class="pie"><strong>Todo lo que hace HGprok</strong><span>Los módulos por grupos, con pantallas reales.</span></span>
-          </a>
-          <a class="video" href="https://www.youtube.com/watch?v=VIDEO_4" rel="noopener">
-            <span class="pantalla"><span class="reproducir"><svg class="icono" aria-hidden="true"><use href="#i-play"/></svg></span><span class="duracion">0:53</span></span>
-            <span class="pie"><strong>HGprok en un minuto</strong><span>El resumen de los tres.</span></span>
-          </a>
-        </div>
+    <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+      <div class="preguntas-lado">
+        <h2 id="t-preguntas">Lo que todos preguntan</h2>
+        <div class="pregunton" id="pregunton" aria-hidden="true"></div>
+      </div>
+      <div class="lista">
+          <details>
+          <summary>¿Necesito internet para vender?</summary>
+          <p>No. HGprok corre en el equipo de tu negocio y vende sin internet. Solo lo necesitas para enviar facturas y reportes por WhatsApp o correo, para las copias en la nube y para recibir actualizaciones.</p>
+          </details>
+          <details>
+          <summary>¿Sirve para la facturación electrónica de la DIAN?</summary>
+          <p>HGprok arma la factura electrónica y el documento equivalente POS, y queda listo para conectar con tu proveedor tecnológico de facturación. La conexión no viene activa de fábrica: escríbenos y revisamos tu caso.</p>
+          </details>
+          <details>
+          <summary>¿En qué computador funciona?</summary>
+          <p>En computadores con Windows. Cuéntanos cuál tienes y te decimos si te sirve.</p>
+          </details>
+          <details>
+          <summary>¿Funciona con mi impresora, balanza y lector de códigos?</summary>
+          <p>Trabaja con impresoras de tiquetes comunes, con balanzas CAS, Dibal, Mettler, Systel y genéricas, y con lectores de código de barras. Si tienes dudas con un equipo, escríbenos con la marca y el modelo.</p>
+          </details>
+          <details>
+          <summary>¿Puedo tener varias cajas?</summary>
+          <p>Sí. Varias cajas trabajan sobre la misma base de datos, conectadas por la red de tu negocio. Se agrega a tu plan.</p>
+          </details>
+          <details>
+          <summary>¿Ustedes ven mis ventas?</summary>
+          <p>No. Tus ventas, tus clientes, tus productos y tu información fiscal se quedan en tu equipo. Lee nuestra <a href="politica-de-datos.html">política de datos</a>.</p>
+          </details>
+          <details>
+          <summary>¿Qué pasa si se me daña el computador?</summary>
+          <p>Con las copias en la nube, que se agregan a tu plan, recuperas tu base en otro equipo con tu clave de recuperación. Las copias salen cifradas desde tu equipo.</p>
+          </details>
+          <details>
+          <summary>¿Qué pasa si se me vence el plan?</summary>
+          <p>HGprok queda en solo consulta: puedes ver tus datos, pero no vender, hasta que renueves. El programa te muestra cuándo vence.</p>
+          </details>
+          <details>
+          <summary>¿Cómo lo consigo?</summary>
+          <p>Escríbenos por WhatsApp. Te ayudamos a instalarlo y a activar tu licencia. Este sitio no tiene descargas.</p>
+          </details>
+          <details>
+          <summary>¿Alguien de HG me va a pedir claves?</summary>
+          <p>Nunca. No te pediremos claves, códigos ni acceso remoto a tu equipo. Si alguien te lo pide en nombre de HG, no lo entregues y avísanos.</p>
+          </details>
       </div>
     </section>
 
-    <section class="seccion seccion-alterna" id="preguntas" aria-labelledby="titulo-preguntas">
-      <div class="contenedor">
-        <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
-        <div class="preguntas">
-          <details>
-            <summary>¿Necesito internet para vender?</summary>
-            <p>No. HGprok corre en el equipo de tu negocio y vende sin internet. Solo lo necesitas para enviar facturas y reportes por WhatsApp o correo, para las copias en la nube y para recibir actualizaciones.</p>
-          </details>
-          <details>
-            <summary>¿Sirve para la facturación electrónica de la DIAN?</summary>
-            <p>HGprok arma la factura electrónica y el documento equivalente POS, y queda listo para conectar con tu proveedor tecnológico de facturación. La conexión no viene activa de fábrica: escríbenos y revisamos tu caso.</p>
-          </details>
-          <details>
-            <summary>¿En qué computador funciona?</summary>
-            <p>En computadores con Windows. Cuéntanos cuál tienes y te decimos si te sirve.</p>
-          </details>
-          <details>
-            <summary>¿Funciona con mi impresora, balanza y lector de códigos?</summary>
-            <p>Trabaja con impresoras de tiquetes comunes, con balanzas CAS, Dibal, Mettler, Systel y genéricas, y con lectores de código de barras. Si tienes dudas con un equipo, escríbenos con la marca y el modelo.</p>
-          </details>
-          <details>
-            <summary>¿Puedo tener varias cajas?</summary>
-            <p>Sí. Con la edición Plus varias cajas trabajan sobre la misma base de datos, conectadas por la red de tu negocio.</p>
-          </details>
-          <details>
-            <summary>¿Ustedes ven mis ventas?</summary>
-            <p>No. Tus ventas, tus clientes, tus productos y tu información fiscal se quedan en tu equipo. Lee nuestra <a href="politica-de-datos.html">política de datos</a>.</p>
-          </details>
-          <details>
-            <summary>¿Qué pasa si se me daña el computador?</summary>
-            <p>Con las copias en la nube (Pro y Plus) recuperas tu base en otro equipo con tu clave de recuperación. Las copias salen cifradas desde tu equipo.</p>
-          </details>
-          <details>
-            <summary>¿Cómo lo consigo?</summary>
-            <p>Escríbenos por WhatsApp. Te ayudamos a instalarlo y a activar tu licencia. Este sitio no tiene descargas.</p>
-          </details>
-          <details>
-            <summary>¿Alguien de HG me va a pedir claves?</summary>
-            <p>Nunca. No te pediremos claves, códigos ni acceso remoto a tu equipo. Si alguien te lo pide en nombre de HG, no lo entregues y avísanos.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
-      <div class="contenedor">
-        <h2 id="titulo-contacto">Cuéntanos qué negocio tienes</h2>
-        <p>Te mostramos cómo se ve HGprok con tu tipo de negocio y qué edición te sirve.</p>
-        <div class="acciones">
-          <a class="boton boton-whatsapp" href="https://wa.me/<numero>?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20de%20HGprok%20para%20mi%20negocio" rel="noopener">
-            <svg class="icono" aria-hidden="true"><use href="#i-chat"/></svg>
-            Escríbenos por WhatsApp
-          </a>
-        </div>
-      </div>
+    <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto"><span>Hablemos de</span> <span class="rotulo" id="rotulo-final">tu negocio</span></h2>
+      <p>Te mostramos HGprok con tu tipo de negocio y te decimos qué te sirve y qué no necesitas. Te ayudamos a instalarlo y a activar tu licencia.</p>
+      <a class="boton wa" id="enviar2" href="https://wa.me/&lt;numero&gt;" rel="noopener">Escríbenos por WhatsApp</a>
     </section>
   </main>
 
-  <footer class="pie-pagina">
-    <div class="contenedor">
-      <p>© 2026 HG Technology. HGprok es un producto de HG Technology.</p>
-      <ul>
-        <li><a href="politica-de-datos.html">Política de datos</a></li>
-        <li><a href="#preguntas">Preguntas</a></li>
-        <li><a href="https://wa.me/<numero>" rel="noopener">WhatsApp</a></li>
-      </ul>
+  <footer class="pie">
+    <div class="pie-fila">
+      <p class="copia">© 2026 HG Technology</p>
+      <nav aria-label="Enlaces del pie">
+        <a href="terminos.html">Términos de uso</a>
+        <a href="politica-de-datos.html">Política de privacidad</a>
+        <a href="manual.html">Manual de usuario</a>
+        <a href="colabora.html">Colabora con nosotros</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contáctanos</a>
+      </nav>
     </div>
+    <div class="pie-fila">
+      <!-- Redes: a cada enlace le falta su href="https://..." y cambiar el aria-label por el nombre solo. Luego se quita el marcador. -->
+      <ul class="redes"><li><a class="red" aria-label="Facebook, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.446 18.627.073 12 .073S0 5.446 0 12.073c0 5.990 4.388 10.954 10.125 11.854v-8.385H7.078v-3.470h3.047V9.430c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.830c-1.491 0-1.956.925-1.956 1.874v2.250h3.328l-.532 3.470h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a></li><li><a class="red" aria-label="Instagram, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.200A4.800 4.800 0 0 0 2.200 7v10A4.800 4.800 0 0 0 7 21.800h10a4.800 4.800 0 0 0 4.800-4.800V7A4.800 4.800 0 0 0 17 2.200zm5 3.700a6.100 6.100 0 1 1 0 12.200 6.100 6.100 0 0 1 0-12.200zm0 2.200a3.900 3.900 0 1 0 0 7.800 3.900 3.900 0 0 0 0-7.800zm6.400-3.900a1.450 1.450 0 1 1 0 2.900 1.450 1.450 0 0 1 0-2.900z" fill-rule="evenodd"/></svg></a></li><li><a class="red" aria-label="TikTok, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.525.020c1.310-.020 2.610-.010 3.910-.020.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.050-2.890-.350-4.200-.970-.570-.260-1.100-.590-1.620-.930-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.080-2.860-.310-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.500-.030-1-.010-1.490.180-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.320-2.150-.230-3.020.370-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg></a></li><li><a class="red" aria-label="YouTube, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 3.500h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4zm5.600 4.700v7.600L16.200 12z" fill-rule="evenodd"/></svg></a></li><li><a class="red" aria-label="WhatsApp, enlace por confirmar"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0 0 20.463 3.488 11.815 11.815 0 0 0 12.050 0zm0 2.008c2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.884-9.884zM8.500 6.200c-.200-.450-.420-.460-.620-.470h-.530c-.180 0-.480.070-.730.340-.250.270-.960.940-.960 2.290s.980 2.650 1.120 2.840c.140.180 1.900 3.040 4.690 4.140 2.320.910 2.790.730 3.290.690.510-.050 1.630-.670 1.860-1.310.230-.640.230-1.190.160-1.310-.070-.110-.250-.180-.530-.320-.270-.140-1.630-.800-1.880-.890-.250-.090-.440-.140-.620.140-.180.270-.710.890-.870 1.070-.160.180-.320.210-.590.070-.280-.140-1.160-.430-2.210-1.360-.820-.730-1.370-1.630-1.530-1.900-.160-.280-.020-.430.120-.560.120-.120.280-.320.410-.480.140-.160.180-.280.280-.460.090-.180.050-.340-.020-.480-.070-.140-.600-1.500-.840-2.040z" fill-rule="evenodd"/></svg></a></li></ul>
+      <p><span class="marcador">&lt;enlaces de las redes por confirmar&gt;</span></p>
+    </div>
+    <p class="pie-aviso">HG Technology nunca te pide claves, códigos ni acceso remoto a tu equipo. HGprok solo se instala con nosotros: este sitio no tiene descargas. Quejas de consumo: <a href="https://www.sic.gov.co/" rel="noopener">Superintendencia de Industria y Comercio</a>.</p>
   </footer>
 </body>
 </html>

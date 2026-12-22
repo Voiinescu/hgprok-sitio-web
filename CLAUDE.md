@@ -1,7 +1,7 @@
 # HGprok — Sitio web
 
-Sitio público de HGprok, el POS de HG Technology para 40 tipos de negocio en Colombia. HTML y CSS planos,
-publicado con GitHub Pages en `https://voiinescu.github.io/hgprok-sitio-web/` desde `main`. Responsable:
+Sitio público de HGprok, el POS de HG Technology para 40 tipos de negocio en Colombia. HTML, CSS y
+JavaScript propio, publicado con GitHub Pages en `https://voiinescu.github.io/hgprok-sitio-web/` desde `main`. Responsable:
 Maikol. Productos hermanos, cada uno en su repositorio: POS (Hander), Gestor de Licencias (Isa y Jhoel) y Panel
 de Control (Maikol y Doncan).
 

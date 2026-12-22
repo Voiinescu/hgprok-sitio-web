@@ -39,7 +39,7 @@ Select-String -Path *.html -Pattern '<numero>|VIDEO_\d|precio por definir|&lt;|<
 
 ### Numero de WhatsApp (WEB-03)
 
-En `index.html`, cambiar `<numero>` en todos los enlaces (7 en la pagina principal, 48 en la propuesta 2 mas la constante `NUMERO` de su `js/caja.js`, 48 en la propuesta 3 mas la constante `NUMERO` de su `js/persiana.js`, 48 en la propuesta 4 mas la constante `NUMERO` de su `js/tirilla.js`, 14 en la copia de `propuestas/` con el diseno "Tablero y Tiquete") por el numero con indicativo de Colombia, sin `+`, sin
+Cambiar `<numero>` en `index.html`, `manual.html`, `colabora.html` y en la constante `NUMERO` de `js/atiende.js` por el numero con indicativo de Colombia, sin `+`, sin
 espacios ni guiones: `57` seguido de los diez digitos. Lo que va despues de `?text=` es el mensaje que llega ya
 escrito; no se toca.
 
@@ -48,8 +48,20 @@ todos de una vez. Despues, probar un boton desde el celular.
 
 ### Precios (WEB-04)
 
-En `index.html`, seccion Ediciones, hay tres `<p class="precio">`. Reemplazar todo el `<span class="marcador">`
-por el precio, por ejemplo `$ 00.000 al mes`. Pesos sin decimales y con punto de miles, como en el POS.
+Estan en la seccion Precios de `index.html`. Cada plazo aparece tres veces: el precio por mes en su barra (`plazo-N`), el
+total con su equivalencia y ahorro (`abono-N`) y el mensaje de WhatsApp de su boton. La altura de cada barra esta en
+`css/sitio.css` (`.plazo-N .barra-mes`) y es proporcional al precio por mes. Para quitar un plazo se borran su `plazo-N` y
+su `abono-N`. Al aprobarlos, quitar los marcadores del final de la seccion y el de `terminos.html`.
+
+### Redes (WEB-15)
+
+En el pie de las cinco paginas, a cada `<a class="red">` ponerle `href="https://..."` y `rel="noopener"`, y dejar en
+`aria-label` solo el nombre. Borrar las que no existan y el marcador.
+
+### Municipios con soporte
+
+Van en dos sitios: la lista del letrero en `index.html` (`#via-destinos`) y `CON_SOPORTE` en `js/atiende.js`. Si es de
+fuera de Boyaca, agregarlo tambien al `<datalist id="municipios">`.
 
 ### Videos (WEB-06)
 
